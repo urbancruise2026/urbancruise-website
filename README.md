@@ -48,8 +48,9 @@ NEXT_PUBLIC_CHAT_REALTIME_URL=http://localhost:8002
 ```
 
 For a production static build, replace `NEXT_PUBLIC_CMS_API_URL` (and the other public API URLs)
-with their public HTTPS endpoints; these values are baked into the exported files. The website
-now rejects a missing or localhost CMS API URL during a production build. Keep
+with their public HTTPS endpoints; these values are baked into the exported files. A missing CMS
+URL or a localhost URL on a deployed site fails explicitly instead of making a broken browser
+request. Keep
 `NEXT_PUBLIC_CMS_MEDIA_URL` set to a public HTTPS URL that can serve CMS uploads. It defaults to
 `NEXT_PUBLIC_CMS_API_URL` when both services share a host. Keep `CMS_API_KEY` server-only; never
 prefix it with `NEXT_PUBLIC_`. The website fetches page content from the CMS during the build.
