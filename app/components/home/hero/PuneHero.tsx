@@ -42,7 +42,8 @@ export default function PuneHero({ content }: HeroProps) {
           src={bgImage}
           alt={bgImageAlt}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />
