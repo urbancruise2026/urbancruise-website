@@ -75,7 +75,8 @@ export default function DelhiHero({ content }: HeroProps) {
           src={bgImage}
           alt={bgImageAlt}                /* ✅ Dynamic alt */
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />

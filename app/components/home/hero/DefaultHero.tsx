@@ -43,7 +43,8 @@ export default function DefaultHero({ content }: { content?: HeroContent }) {
           src={backgroundImage}
           alt={bgImageAlt}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />

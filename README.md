@@ -47,7 +47,9 @@ NEXT_PUBLIC_CHATBOT_API_URL=http://localhost:8001
 NEXT_PUBLIC_CHAT_REALTIME_URL=http://localhost:8002
 ```
 
-In production, use the public HTTPS API URLs for the CMS, chatbot, and realtime service. Keep
+For a production static build, replace `NEXT_PUBLIC_CMS_API_URL` (and the other public API URLs)
+with their public HTTPS endpoints; these values are baked into the exported files. The website
+now rejects a missing or localhost CMS API URL during a production build. Keep
 `NEXT_PUBLIC_CMS_MEDIA_URL` set to a public HTTPS URL that can serve CMS uploads. It defaults to
 `NEXT_PUBLIC_CMS_API_URL` when both services share a host. Keep `CMS_API_KEY` server-only; never
 prefix it with `NEXT_PUBLIC_`. The website fetches page content from the CMS during the build.
@@ -55,10 +57,22 @@ Relative CMS image paths and local/internal CMS URLs are rewritten to the public
 content changes appear on the website after rebuilding and redeploying `out/`; static hosting does
 not support the previous on-demand revalidation endpoint.
 
-Set `WEBSITE_ORIGIN` in both the CMS and chatbot environments to the exact website origin, such as
-`https://www.urbancruise.in`. The chatbot realtime service must also include that origin in
-`CHATBOT_REALTIME_ALLOWED_ORIGINS`. The CMS and chatbot APIs are called directly by the browser,
-so their CORS configuration must allow the website origin.
+Set `WEBSITE_ORIGIN` in both the CMS and chatbot environments to the canonical website origin, such
+as `https://www.urbancruise.in`. For the CMS, set `WEBSITE_ORIGINS` to a comma-separated list of
+every browser origin that should access its public API, for example
+`https://www.urbancruise.in,https://sandbox.urbancruise.in`. The chatbot realtime service must also
+include each origin in `CHATBOT_REALTIME_ALLOWED_ORIGINS`. The CMS and chatbot APIs are called
+directly by the browser, so their CORS configuration must allow the website origin.
+
+The public offer popup endpoint returns 404 when the requested city or a published offer is absent.
+Apply the CMS migration `20261203_seed_global_city.sql` to add the active Global city and publish a
+Global offer in the CMS to provide a fallback for cities without a specific offer.
+
+Deploy the complete `out/` directory, including generated `.txt` files and `__next.*` directories.
+The App Router uses these static payloads for client-side navigation; do not deploy HTML files only.
+If requests for `__next.*.txt` still return 404 after deploying the complete export, the static host
+must map those flat App Router payload URLs to their matching nested `__next.*` files. If CloudPanel
+cannot do that, deploy the website with a Next.js server instead of static export.
 Static export cannot run Next.js request middleware. Configure any required
 legacy redirects, server-side location redirects, and response security headers
 in CloudPanel/Nginx.
