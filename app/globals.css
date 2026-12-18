@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.blog-rich-content p {
+  margin: 0 0 0.5rem;
+}
+
+.blog-rich-content h2,
+.blog-rich-content h3,
+.blog-rich-content h4 {
+  margin: 0.5rem 0;
+  font-weight: 700;
+  scroll-margin-top: 6rem;
+}
+
+.blog-rich-content h2 {
+  font-size: 1.125rem;
+}
+
+.blog-rich-content h3 {
+  font-size: 1rem;
+}
+
+.blog-rich-content ul,
+.blog-rich-content ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.blog-rich-content ul {
+  list-style: disc;
+}
+
+.blog-rich-content ol {
+  list-style: decimal;
+}
+
+.blog-rich-content blockquote {
+  margin: 0.5rem 0;
+  border-left: 3px solid #03c35e;
+  padding-left: 0.75rem;
+}
+
+.blog-rich-content a {
+  color: #188a31;
+  text-decoration: underline;
+}
+
+.blog-rich-content img {
+  height: auto;
+  max-width: 100%;
+  border-radius: 0.5rem;
+}
+
+.blog-rich-content table {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+}
+
+.blog-rich-content th,
+.blog-rich-content td {
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.blog-rich-content th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+
+.blog-rich-content mark {
+  background-color: #fef08a;
+}
+/* Hero Section */
+/* app/globals.css - Add these animations */
+
+/* Hero Pulse Animation */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Hero Float Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Hero Gradient Animation */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+/* Footer */
+@keyframes myfirst {
+  0% {
+    left: -25%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Animation classes */
+.animate-car {
+  animation: myfirst 22s linear infinite;
+}
+
+.animate-cyclist {
+  animation: myfirst 30s linear infinite;
+}
+
+/* ============================= Social Media Icons Arrow ========================== */
+
+@keyframes arrow-right-hint {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes arrow-left-hint {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+/* ===================================== Map Styles ================================================ */
+.world-country {
+  fill: #b8d4b0;
+  stroke: #2d5a1b;
+  stroke-width: 0.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.world-country.dim {
+  fill: #ffffff;
+  stroke: #7a8a7a;
+  stroke-width: 0.5;
+}
+
+.india-outline {
+  fill: none;
+  stroke: #0a5c2c;
+  stroke-width: 1.2;
+}
+
+.india-fill {
+  fill: rgba(8, 127, 53, 0.15);
+  stroke: none;
+}
+
+.india-outline-base {
+  fill: none;
+  stroke: #087F35;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.india-outline-highlight {
+  fill: none;
+  stroke: #03C35E;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: url(#greenGlow);
+}
+
+.india-inner {
+  fill: rgba(8, 127, 53, 0.04);
+  stroke: none;
+}
+
+.india-island-highlight {
+  fill: rgba(8, 127, 53, 0.2);
+  stroke: #087F35;
+  stroke-width: 0.8;
+}
+
+.india-ripple {
+  fill: none;
+  stroke: #03C35E;
+  stroke-width: 1.2;
+  opacity: 0;
+}
+
+.route {
+  fill: none;
+  stroke: #F7941E;
+  stroke-width: 1.5;
+  opacity: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-dot {
+  fill: #F7941E;
+  opacity: 0.6;
+}
+
+.pin-group {
+  cursor: pointer;
+}
+
+.pin-group:focus {
+  outline: none;
+}
+
+.pin-halo {
+  fill: #087F35;
+  opacity: 0;
+}
+
+.pin-pulse {
+  fill: none;
+  stroke: #03C35E;
+  stroke-width: 1;
+  opacity: 0;
+}
+
+.pin-head {
+  fill: #087F35;
+}
+
+.pin-core {
+  fill: #ffffff;
+}
+
+.pin-stem {
+  stroke: #087F35;
+  stroke-width: 0.8;
+  opacity: 0;
+}
+
+.city-label-line {
+  stroke: #087F35;
+  stroke-width: 0.5;
+  opacity: 0;
+}
+
+.city-label {
+  fill: #1a2a3a;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+  text-anchor: start;
+}
+
+.final-title {
+  fill: #1a2a3a;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  opacity: 0;
+}
+
+.final-sub {
+  fill: #59636d;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+
+.hint-text {
+  color: #7a8a7a;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.map-section {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.map-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   RESPONSIVE MAP
+========================================================= */
+
+.map-section {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(280px, min(44vw, 72vh), 850px);
+  min-height: 280px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.map-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+/* =========================================================
+   320px - 374px
+========================================================= */
+
+@media (max-width: 374px) {
+  .map-section {
+    height: clamp(260px, min(90vw, 72vh), 390px);
+    min-height: 260px;
+    max-height: 390px;
+  }
+
+  #map {
+    width: 100%;
+    height: 100%;
+  }
+
+  .city-label {
+    font-size: 15px;
+  }
+
+  .final-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .final-sub {
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* =========================================================
+   375px - 430px
+========================================================= */
+
+@media (min-width: 375px) and (max-width: 430px) {
+  .map-section {
+    height: clamp(260px, min(90vw, 72vh), 390px);
+    min-height: 260px;
+    max-height: 390px;
+  }
+
+  .city-label {
+    font-size: 15px;
+  }
+
+  .final-title {
+    font-size: 11px;
+  }
+
+  .final-sub {
+    font-size: 8px;
+  }
+}
+
+/* =========================================================
+   431px - 639px
+========================================================= */
+
+@media (min-width: 431px) and (max-width: 639px) {
+  .map-section {
+    height: clamp(300px, min(75vw, 72vh), 460px);
+    min-height: 300px;
+    max-height: 460px;
+  }
+
+  .city-label {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   640px - 767px
+========================================================= */
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .map-section {
+    height: clamp(340px, min(60vw, 72vh), 480px);
+    min-height: 340px;
+    max-height: 460px;
+  }
+}
+
+/* =========================================================
+   768px - 1023px
+========================================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .map-section {
+    height: clamp(360px, min(52vw, 72vh), 520px);
+    min-height: 360px;
+    max-height: 520px;
+  }
+
+  .city-label {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   1024px - 1279px
+========================================================= */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .map-section {
+    height: clamp(420px, min(48vw, 72vh), 600px);
+    min-height: 420px;
+    max-height: 600px;
+  }
+}
+
+/* =========================================================
+   1280px - 1439px
+========================================================= */
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .map-section {
+    height: clamp(450px, min(46vw, 72vh), 650px);
+    min-height: 450px;
+    max-height: 650px;
+  }
+}
+
+/* =========================================================
+   1440px - 1919px
+========================================================= */
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .map-section {
+    height: clamp(480px, min(44vw, 72vh), 700px);
+    min-height: 480px;
+    max-height: 700px;
+  }
+}
+
+/* =========================================================
+   1920px - 2559px
+========================================================= */
+
+@media (min-width: 1920px) and (max-width: 2559px) {
+  .map-section {
+    height: clamp(550px, min(42vw, 72vh), 850px);
+    min-height: 550px;
+    max-height: 850px;
+  }
+}
+
+/* =========================================================
+   2560px+
+========================================================= */
+
+@media (min-width: 2560px) {
+  .map-section {
+    height: clamp(600px, min(40vw, 72vh), 900px);
+    min-height: 600px;
+    max-height: 900px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-slow,
+  .animate-float,
+  .animate-gradient,
+  .animate-car,
+  .animate-cyclist,
+  .animate-chat-launcher {
+    animation: none !important;
+  }
+
+  .animate-chat-widget-in {
+    animation: none !important;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chat-launcher-pulse {
+  0%, 100% {
+    box-shadow: 0 10px 28px rgba(8, 127, 53, 0.35);
+  }
+  50% {
+    box-shadow: 0 10px 32px rgba(8, 127, 53, 0.58);
+  }
+}
+
+.animate-chat-launcher {
+  animation: chat-launcher-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes chat-widget-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-chat-widget-in {
+  animation: chat-widget-in 220ms ease-out both;
+}
