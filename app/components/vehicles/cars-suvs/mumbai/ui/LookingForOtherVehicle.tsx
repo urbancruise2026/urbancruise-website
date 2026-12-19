@@ -84,7 +84,7 @@ export default function LookingForOtherVehicle({ content }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="grid w-full grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-12 2xl:gap-x-10 2xl:gap-y-14"
+          className="grid w-full grid-cols-2 gap-x-3 gap-y-9 min-[375px]:gap-x-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-10 xl:grid-cols-5 xl:gap-x-9 xl:gap-y-12 2xl:gap-x-10 2xl:gap-y-14"
         >
           {vehicle.map((vehicleItem, index: number) => (
             <motion.div
