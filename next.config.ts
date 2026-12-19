@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 export default function createNextConfig(
   phase: string
@@ -8,7 +7,7 @@ export default function createNextConfig(
     experimental: {
       globalNotFound: true,
     },
-    output: phase === PHASE_DEVELOPMENT_SERVER ? undefined : "export",
+    output: phase === "phase-development-server" ? undefined : "export",
     trailingSlash: true,
     images: {
       unoptimized: true,

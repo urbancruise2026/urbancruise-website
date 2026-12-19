@@ -30,8 +30,6 @@ const Map = () => {
 
     if (!svgElement || !containerElement) return;
 
-    const svg = d3.select(svgElement);
-
     const getResponsiveDimensions = () => {
       const rect = containerElement.getBoundingClientRect();
       return {
@@ -486,7 +484,6 @@ const Map = () => {
       if (resizeObserver) resizeObserver.disconnect();
       if (svgElement) gsap.killTweensOf(svgElement.querySelectorAll("*"));
       gsap.killTweensOf(svgElement);
-      svg.selectAll("*").interrupt();
     };
   }, []);
 
