@@ -23,8 +23,6 @@ const Map = () => {
 
     if (!svgElement || !containerElement) return;
 
-    const svg = d3.select(svgElement);
-
     /*
      * ============================================================
      * RESPONSIVE MAP CONFIGURATION
@@ -1204,7 +1202,6 @@ const Map = () => {
 
       gsap.killTweensOf(svgElement);
 
-      svg.selectAll("*").interrupt();
     };
   }, []);
 
