@@ -265,7 +265,7 @@ export default function MumbaiVehicleForEveryBudget({
         </motion.div>
 
         <motion.div
-          className="grid w-full grid-cols-1 gap-y-8 min-[375px]:gap-y-9 min-[430px]:gap-y-10 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-9 md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-0 xl:grid-cols-4 xl:gap-x-7 2xl:grid-cols-4 2xl:gap-x-9"
+          className="grid w-full grid-cols-2 gap-x-3 gap-y-8 min-[375px]:gap-x-4 min-[375px]:gap-y-9 min-[430px]:gap-y-10 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-9 md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-0 xl:grid-cols-4 xl:gap-x-7 2xl:grid-cols-4 2xl:gap-x-9"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.6 }}
