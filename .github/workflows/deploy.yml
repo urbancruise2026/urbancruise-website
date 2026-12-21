@@ -1,1 +1,91 @@
+# Auto-deploy the Urban Cruise website (static export) to sandbox.urbancruise.in
+# on every push to main.
+# GitHub builds the site first. If the build fails, the server is never touched.
+#
+# Repo settings needed (Settings > Secrets and variables > Actions):
+#   Secrets:    VPS_SSH_KEY, VPS_KNOWN_HOSTS, VPS_HOST, VPS_USER, CMS_API_KEY
+#   Variables:  CMS_API_URL, NEXT_PUBLIC_CMS_API_URL, NEXT_PUBLIC_CMS_MEDIA_URL,
+#               NEXT_PUBLIC_CHATBOT_API_URL, NEXT_PUBLIC_CHAT_REALTIME_URL
+#               (all values are baked into the static files at build time)
+name: Deploy Website (sandbox)
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+# Never run two deploys at the same time
+concurrency:
+  group: deploy-website-sandbox
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install packages
+        run: npm ci --no-audit --no-fund
+
+      # ---------- Build the static site into out/ ----------
+      - name: Build website
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          CMS_API_URL: ${{ vars.CMS_API_URL }}
+          CMS_API_KEY: ${{ secrets.CMS_API_KEY }}
+          NEXT_PUBLIC_CMS_API_URL: ${{ vars.NEXT_PUBLIC_CMS_API_URL }}
+          NEXT_PUBLIC_CMS_MEDIA_URL: ${{ vars.NEXT_PUBLIC_CMS_MEDIA_URL }}
+          NEXT_PUBLIC_CHATBOT_API_URL: ${{ vars.NEXT_PUBLIC_CHATBOT_API_URL }}
+          NEXT_PUBLIC_CHAT_REALTIME_URL: ${{ vars.NEXT_PUBLIC_CHAT_REALTIME_URL }}
+        run: npm run build
+
+      - name: Check the website was built
+        run: test -f out/index.html || (echo "out/index.html missing" && exit 1)
+
+      # ---------- Pack the built files into one file ----------
+      - name: Create release package
+        run: |
+          tar -czf release.tar.gz -C out .
+          ls -lh release.tar.gz
+
+      # ---------- Send it to the server ----------
+      - name: Set up SSH key
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy to server
+        env:
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+              -o IdentitiesOnly=yes \
+              -o ServerAliveInterval=30 \
+              "$VPS_USER@$VPS_HOST" \
+              "${{ github.sha }}" < release.tar.gz
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
