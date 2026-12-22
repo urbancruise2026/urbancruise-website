@@ -31,7 +31,7 @@ interface AboutProps {
 export default function DelhiAbout({ content }: AboutProps) {
   const eyebrow = content?.eyebrow ?? "About Us";
   const title = content?.title ?? "URBAN CRUISE";
-  const tagline = content?.tagline ?? "Your Journey, Our Passion";
+  const tagline = content?.tagline ?? "";
 
   // Normalize CMS URL into a valid embed URL
   const rawVideoUrl = content?.videoUrl?.trim();
