@@ -24,7 +24,7 @@ export default function About({ content }: AboutProps) {
   // CMS-driven with static fallbacks
   const eyebrow = content?.eyebrow || "About Us";
   const title = content?.title || "URBAN CRUISE";
-  const tagline = content?.tagline || "Your Journey, Our Passion";
+  const tagline = content?.tagline || "";
 
   const paragraphs: string[] =
     Array.isArray(content?.paragraphs) && content.paragraphs.length > 0

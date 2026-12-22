@@ -35,7 +35,7 @@ export default function AboutService({ content }: { content?: unknown }) {
     ? {
         eyebrow: readText(content.eyebrow, "About Us"),
         title: readText(content.title, "URBAN CRUISE"),
-        tagline: readText(content.tagline, "Your Journey, Our Passion"),
+        tagline: readText(content.tagline, ""),
         imageUrl: readText(content.imageUrl, readText(content.image, "")),
         imageAlt: readText(content.imageAlt, "Urban Cruise - Bus Rental Services"),
         paragraphs: Array.isArray(content.paragraphs)
@@ -49,7 +49,7 @@ export default function AboutService({ content }: { content?: unknown }) {
 
   const eyebrow = section.eyebrow ?? "About Us";
   const title = section.title ?? "URBAN CRUISE";
-  const tagline = section.tagline ?? "Your Journey, Our Passion";
+  const tagline = section.tagline ?? "";
   const imageUrl = section.imageUrl?.trim() || FALLBACK_IMAGE;
 
   const paragraphs = section.paragraphs?.length
