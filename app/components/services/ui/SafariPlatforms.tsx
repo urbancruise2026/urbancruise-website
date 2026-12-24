@@ -1,4 +1,5 @@
 import React from 'react';
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 const platforms = [
   {
@@ -159,12 +160,13 @@ export default function SafariPlatforms({ content }: { content?: unknown }) {
             {readText(section.subtitle, "Find a Trusted Platform for Your Safari")}
           </p>
 
-          <p className="mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-            {readText(
+          <CmsRichText
+            html={readText(
               section.description,
               "Book your Jim Corbett jeep safari at least 45–90 days in advance, especially for peak season (October–June). Permits are limited per zone per day, so early booking secures your preferred zone, time slot, and the best per-person rates before they fill up.",
             )}
-          </p>
+            className="mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base"
+          />
         </div>
 
         {/* Redesigned Cards Grid */}
@@ -195,9 +197,10 @@ export default function SafariPlatforms({ content }: { content?: unknown }) {
                   {platform.title}
                 </h2>
                 <div className={`mb-3 mt-2 h-[2px] w-[29px] ${theme.underline}`} />
-                <p className="mb-6 text-[13px] leading-relaxed text-[#4B5563]">
-                  {platform.description}
-                </p>
+                <CmsRichText
+                  html={platform.description}
+                  className="mb-6 text-[13px] leading-relaxed text-[#4B5563]"
+                />
               </div>
 
               {/* Redesigned Button */}

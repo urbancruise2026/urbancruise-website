@@ -1,5 +1,6 @@
 "use client";
 
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -190,9 +191,10 @@ function SideTestimonialCard({
       <div className="relative z-10 mt-2">
         <StarRating rating={testimonial.rating} size={14} />
       </div>
-      <p className="relative z-10 mx-auto mt-3 line-clamp-5 max-w-[250px] break-words px-4 text-center text-[10.5px] font-medium leading-[1.55] text-[#303944] sm:text-[11px] sm:leading-[1.6] lg:text-[10.5px] xl:text-[11px]">
-        {testimonial.message}
-      </p>
+      <CmsRichText
+        html={testimonial.message}
+        className="relative z-10 mx-auto mt-3 line-clamp-5 max-w-[250px] break-words px-4 text-center text-[10.5px] font-medium leading-[1.55] text-[#303944] sm:text-[11px] sm:leading-[1.6] lg:text-[10.5px] xl:text-[11px]"
+      />
       <div
         className={`mx-auto mt-2 h-[2px] w-[25px] ${
           isOrange ? "bg-[#F7941E]" : "bg-[#087F35]"
@@ -253,13 +255,12 @@ function CenterTestimonialCard({
         <Avatar testimonial={testimonial} large />
       </div>
       <div className="relative z-20 flex min-h-[285px] flex-col items-center px-8 pt-[108px] sm:min-h-[305px] sm:pt-[108px] lg:min-h-[285px] lg:pt-[72px] xl:min-h-[290px]">
-        <p
+        <CmsRichText
+          html={testimonial.message}
           className={`max-w-[315px] text-center text-[11px] font-medium leading-[1.55] text-[#303944] sm:text-[11.5px] sm:leading-[1.6] ${
             isMessageExpanded ? "" : "line-clamp-4"
           }`}
-        >
-          {testimonial.message}
-        </p>
+        />
         {(testimonial.link || testimonial.message.length > 120) && (
           testimonial.link ? (
             <a
@@ -397,7 +398,7 @@ export default function DelhiTestimonials({ content }: TestimonialsProps) {
             </p>
 
             <div className="mt-4 max-w-[620px] space-y-3 text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </div>
           </div>
 

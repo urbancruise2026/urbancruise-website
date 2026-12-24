@@ -1,4 +1,6 @@
 // app/components/about-us/ui/OurStory.tsx
+import CmsRichText from "@/app/components/shared/CmsRichText";
+
 export interface StoryMilestone {
   year: string;
   title: string;
@@ -109,9 +111,10 @@ export default function OurStory({ content }: OurStoryProps) {
                       <h3 className="mt-3 text-lg font-semibold text-[#142236]">
                         {m.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                        {m.description}
-                      </p>
+                      <CmsRichText
+                        html={m.description}
+                        className="mt-2 text-sm leading-relaxed text-gray-600"
+                      />
                     </div>
                   </div>
                 </li>

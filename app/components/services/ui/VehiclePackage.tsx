@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FaArrowRight, FaBus, FaCalendarAlt, FaTag, FaStar } from "react-icons/fa";
 import { useLocation } from "@/app/context/LocationContext";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import { isRecord, readRecords, readText } from "./cms-content";
 
 interface VehiclePackageRow {
@@ -107,9 +108,10 @@ export default function VehiclePackage({ content }: { content?: unknown }) {
             <p className="mt-2 font-serif text-[18px] italic leading-tight text-[#03C35E] sm:text-[22px] md:text-[25px]">
               {labels.subtitle}
             </p>
-            <p className="mt-3 max-w-[620px] text-[11px] leading-relaxed text-[#303944] sm:text-xs">
-              {labels.description}
-            </p>
+            <CmsRichText
+              html={labels.description}
+              className="mt-3 max-w-[620px] text-[11px] leading-relaxed text-[#303944] sm:text-xs"
+            />
           </div>
         </div>
 

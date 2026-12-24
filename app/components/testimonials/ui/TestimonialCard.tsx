@@ -8,6 +8,7 @@ import {
 } from "react-icons/fa";
 import StarRating from "./StarRating";
 import type { Testimonial } from "./TestimonialsData";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface TestimonialCardProps {
   item: Testimonial;
@@ -46,9 +47,11 @@ export default function TestimonialCard({ item }: TestimonialCardProps) {
       </span>
 
       <div className="relative z-10 flex flex-1 flex-col items-center px-6 pb-5 pt-[108px] sm:px-8">
-        <p className="max-w-[360px] text-center text-[11px] font-medium leading-[1.6] text-[#303944] sm:text-[12px]">
-          &ldquo;{item.content}&rdquo;
-        </p>
+        <div className="max-w-[360px] text-center text-[11px] font-medium leading-[1.6] text-[#303944] sm:text-[12px]">
+          &ldquo;
+          <CmsRichText html={item.content} className="inline" />
+          &rdquo;
+        </div>
 
         <div className="mt-3 h-[2px] w-[32px] bg-[#087F35]" />
 

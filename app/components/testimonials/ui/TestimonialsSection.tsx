@@ -8,6 +8,7 @@ import Pagination from "./Pagination";
 import { testimonials } from "./TestimonialsData";
 import type { Testimonial } from "./TestimonialsData";
 import type { TestimonialsSectionContent } from "../types";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 const TESTIMONIALS_PER_PAGE = 6;
 
@@ -113,9 +114,10 @@ export default function TestimonialsSection({
               </span>
             </h2>
 
-            <p className="mt-4 max-w-[620px] text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm">
-              {description}
-            </p>
+            <CmsRichText
+              html={description}
+              className="mt-4 max-w-[620px] text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm"
+            />
           </div>
 
           {/* REVIEW SUMMARY */}

@@ -1,3 +1,4 @@
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import {
   FaBug,
   FaBullseye,
@@ -264,12 +265,11 @@ export default function SalesCareerSections({
               <span className="text-[#03C35E]">{roleTitleHighlight}</span>
             </h2>
             {roleParagraphs.map((paragraph, index) => (
-              <p
+              <CmsRichText
+                html={paragraph}
                 key={`${index}-${paragraph}`}
                 className={`${index === 0 ? "mt-5" : "mt-4"} leading-7 text-slate-600`}
-              >
-                {paragraph}
-              </p>
+              />
             ))}
             <ul className="mt-6 space-y-3">
               {roleBullets.map((point, index) => (
@@ -318,9 +318,10 @@ export default function SalesCareerSections({
                     <h4 className="mt-3 font-serif text-sm font-semibold text-[#142236]">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      {item.description}
-                    </p>
+                    <CmsRichText
+                      html={item.description}
+                      className="mt-1 text-sm leading-6 text-slate-600"
+                    />
                   </div>
                 );
               })}
@@ -369,9 +370,10 @@ export default function SalesCareerSections({
                   <h3 className="mt-4 font-serif text-lg font-bold text-[#142236]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 leading-7 text-slate-600">
-                    {item.description}
-                  </p>
+                  <CmsRichText
+                    html={item.description}
+                    className="mt-2 leading-7 text-slate-600"
+                  />
                 </article>
               );
             })}
@@ -417,9 +419,10 @@ export default function SalesCareerSections({
                   <h3 className="font-serif font-semibold text-[#142236]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    {item.description}
-                  </p>
+                  <CmsRichText
+                    html={item.description}
+                    className="mt-1 text-sm leading-6 text-slate-600"
+                  />
                 </div>
               </article>
             ))}
@@ -464,9 +467,10 @@ export default function SalesCareerSections({
                 <h3 className="mt-4 font-serif font-bold text-[#142236]">
                   {step.title}
                 </h3>
-                <p className="mt-2 leading-6 text-slate-600">
-                  {step.description}
-                </p>
+                <CmsRichText
+                  html={step.description}
+                  className="mt-2 leading-6 text-slate-600"
+                />
               </li>
             ))}
           </ol>

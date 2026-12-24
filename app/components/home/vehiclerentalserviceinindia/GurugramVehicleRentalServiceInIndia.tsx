@@ -3,6 +3,7 @@
 // ============================================================
 "use client";
 
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import React from "react";
 import { motion } from "framer-motion";
 import IndiaMap from "./Map";
@@ -55,7 +56,7 @@ export default function GurugramVehicleRentalServiceInIndia({
               </p>
 
               <div className="mt-4 max-w-[620px] space-y-3 text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-                <p>{description}</p>
+                <CmsRichText html={description} />
               </div>
             </div>
           </motion.div>

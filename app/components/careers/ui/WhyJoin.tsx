@@ -6,6 +6,7 @@ import type {
   CareerWhyJoinIcon,
   CareerWhyJoinItem,
 } from "../types";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 type Perk = Required<Pick<CareerWhyJoinItem, "title" | "text">> & {
   icon: IconType;
@@ -43,7 +44,10 @@ function PerkItem({ perk, side }: { perk: Perk; side: "left" | "right" }) {
       </div>
       <div className="flex-1">
         <h3 className="text-lg font-bold text-[#142236]">{perk.title}</h3>
-        <p className="mt-1 text-sm leading-relaxed text-gray-600">{perk.text}</p>
+        <CmsRichText
+          html={perk.text}
+          className="mt-1 text-sm leading-relaxed text-gray-600"
+        />
       </div>
     </div>
   );
@@ -91,9 +95,7 @@ export default function WhyJoin({ content }: WhyJoinProps) {
           <h2 className="mt-4 text-4xl font-extrabold text-[#142236] md:text-5xl">
             {title} <span className="text-[#03C35E]">{titleHighlight}</span>
           </h2>
-          <p className="mt-4 text-gray-600">
-            {description}
-          </p>
+          <CmsRichText html={description} className="mt-4 text-gray-600" />
         </div>
 
         {/* Radial layout */}

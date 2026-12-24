@@ -1,6 +1,7 @@
 // app/components/about-us/ui/AboutSection.tsx
 import Image from "next/image";
 import Link from "next/link";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 export interface AboutProps {
   content?: {
@@ -87,9 +88,11 @@ export default function About({ content }: AboutProps) {
 
           <div className="mt-5 space-y-4">
             {paragraphs.map((text, i) => (
-              <p key={i} className="text-sm leading-relaxed text-gray-600 sm:text-base">
-                {text}
-              </p>
+              <CmsRichText
+                key={i}
+                html={text}
+                className="text-sm leading-relaxed text-gray-600 sm:text-base"
+              />
             ))}
           </div>
 

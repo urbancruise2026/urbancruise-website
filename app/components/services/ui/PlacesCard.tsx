@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import AboutParagraphs from "../../home/about/AboutParagraphs";
 import { isRecord, readRecords, readText } from "./cms-content";
 
@@ -102,12 +103,13 @@ export default function PlacesCard({
               "Explore Sacred Destinations Across India",
             )}
           </p>
-          <p className="mt-5 max-w-[590px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-            {readText(
+          <CmsRichText
+            html={readText(
               section.description,
               "Discover sacred temples and spiritual destinations across India.",
             )}
-          </p>
+            className="mt-5 max-w-[590px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base"
+          />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">

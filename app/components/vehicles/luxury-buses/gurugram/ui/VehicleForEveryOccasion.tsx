@@ -1,4 +1,5 @@
 "use client";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
@@ -426,16 +427,14 @@ function FeaturedOccasionCard({ card, direction }: { card: VehicleForEveryOccasi
                 </SmallBadge>
                 <SmallBadge icon={<FaMapMarkerAlt />}>{card.location}</SmallBadge>
               </div>
-              <p
+              <CmsRichText html={card.description}
                 className="mt-4 text-[10px] font-medium leading-[1.7] text-[#4B5563] sm:mt-5 sm:text-[11px] md:text-[12px] lg:text-[12px] xl:text-[13px] overflow-hidden"
                 style={{
                   display: "-webkit-box",
                   WebkitLineClamp: 4,
                   WebkitBoxOrient: "vertical",
                 }}
-              >
-                {card.description}
-              </p>
+               />
               <div className="mt-4 sm:mt-5">
                 <p className="mb-2.5 text-[10px] font-bold text-[#263449] sm:text-[11px]">
                   Key Features:
@@ -584,7 +583,7 @@ export default function VehicleForEveryOccasion({ content }: Props) {
               {subtitle}
             </p>
             <div className="mt-4 max-w-[620px] space-y-3 text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </div>
           </div>
           <div className="relative hidden w-full items-center justify-center lg:flex lg:justify-end" />

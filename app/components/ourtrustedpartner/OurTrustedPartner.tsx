@@ -1,5 +1,6 @@
 "use client";
 
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -242,7 +243,7 @@ export default function OurTrustedPartner({ content }: OurTrustedPartnerProps) {
             </p>
 
             <div className="relative z-10 mt-3 max-w-[530px] space-y-2 text-[10.5px] leading-[1.65] text-[#303944] min-[375px]:mt-3.5 min-[375px]:text-[11px] min-[430px]:text-[11.5px] sm:mt-4 sm:text-[11px] md:mt-5 md:text-xs lg:text-sm xl:text-base">
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </div>
           </div>
 

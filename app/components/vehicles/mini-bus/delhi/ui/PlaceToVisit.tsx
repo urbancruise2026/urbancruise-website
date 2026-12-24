@@ -1,4 +1,5 @@
 "use client";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
@@ -395,7 +396,7 @@ function TopHeader({ content }: { content?: PlaceToVisitContent }) {
         </p>
 
         <div className="mt-5 max-w-[590px] space-y-3 text-[10px] leading-[1.75] text-[#303944] xs:space-y-4 xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-          <p>{description}</p>
+          <CmsRichText html={description} />
         </div>
       </div>
       <div className="relative hidden w-full items-center justify-center lg:flex lg:justify-end" />

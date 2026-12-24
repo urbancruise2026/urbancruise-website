@@ -22,6 +22,7 @@ import type { ContactPageContent } from "@/app/components/contact/types";
 import type { FaqsPageCmsContent } from "@/app/components/faqs/ui/FaqsPageLayout";
 import type { CareersPageContent } from "@/app/components/careers/types";
 import type { JsonLd } from "@/lib/schema";
+import { sanitizeCmsRichText } from "@/lib/cms-rich-text";
 
 const CMS_URL = (process.env.CMS_API_URL || "http://localhost:8000").replace(
   /\/$/,
@@ -178,7 +179,9 @@ async function cmsFetch<T>(
       return null;
     }
 
-    return normalizeCmsMediaUrls((await res.json()) as T);
+    return normalizeCmsMediaUrls(
+      sanitizeCmsRichText((await res.json()) as T)
+    );
   } catch (err) {
     if (err instanceof TypeError) {
       warnCmsUnavailable(err);
@@ -297,7 +300,7 @@ export async function getWebsiteBlogs(
     }
 
     return normalizeCmsMediaUrls(
-      (await response.json()) as WebsiteBlogsResponse
+      sanitizeCmsRichText((await response.json()) as WebsiteBlogsResponse)
     );
   } catch (error) {
     if (error instanceof TypeError) {
