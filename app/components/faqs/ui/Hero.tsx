@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 export interface HeroProps {
   content?: {
@@ -84,9 +85,10 @@ export default function Hero({ content }: HeroProps) {
           </h1>
 
           {/* Description */}
-          <p className="mt-4 max-w-2xl px-2 text-[12px] font-medium leading-relaxed text-gray-600 sm:mt-5 sm:text-sm md:text-base">
-            {description}
-          </p>
+          <CmsRichText
+            html={description}
+            className="mt-4 max-w-2xl px-2 text-[12px] font-medium leading-relaxed text-gray-600 sm:mt-5 sm:text-sm md:text-base"
+          />
         </div>
 
         {/* Vehicles Image */}

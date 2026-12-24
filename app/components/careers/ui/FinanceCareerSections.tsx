@@ -1,3 +1,4 @@
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import {
   FaCalculator,
   FaChartLine,
@@ -187,23 +188,23 @@ export default function FinanceCareerSections({
                   "Finance & Accounting at Urban Cruise"
                 )}
               </h3>
-              <p className="mt-2 leading-7 text-slate-600">
-                {contentText(
+              <CmsRichText
+                html={contentText(
                   role?.highlightDescription,
                   "Support the financial processes that help our teams work efficiently and our business move forward with confidence."
                 )}
-              </p>
+                className="mt-2 leading-7 text-slate-600"
+              />
             </div>
           </div>
 
           <div>
             {paragraphs.map((paragraph, index) => (
-              <p
+              <CmsRichText
+                html={paragraph}
                 key={`${index}-${paragraph}`}
                 className={`${index === 0 ? "" : "mt-5"} leading-7 text-[#142236]`}
-              >
-                {paragraph}
-              </p>
+              />
             ))}
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {bullets.map((point, index) => (
@@ -265,9 +266,10 @@ export default function FinanceCareerSections({
                   <h3 className="relative mt-4 font-serif text-lg font-bold text-[#142236]">
                     {item.title}
                   </h3>
-                  <p className="relative mt-2 leading-7 text-slate-600">
-                    {item.description}
-                  </p>
+                  <CmsRichText
+                    html={item.description}
+                    className="relative mt-2 leading-7 text-slate-600"
+                  />
                 </article>
               );
             })}
@@ -370,9 +372,10 @@ export default function FinanceCareerSections({
                 <h3 className="mt-4 font-serif font-bold text-[#142236]">
                   {step.title}
                 </h3>
-                <p className="mt-2 leading-6 text-slate-600">
-                  {step.description}
-                </p>
+                <CmsRichText
+                  html={step.description}
+                  className="mt-2 leading-6 text-slate-600"
+                />
               </li>
             ))}
           </ol>

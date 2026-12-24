@@ -4,6 +4,7 @@ import {
   FaBus,
   FaFileSignature,
 } from "react-icons/fa";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface PartnershipProgramContactProps {
   content?: {
@@ -71,7 +72,7 @@ export default function PartnershipProgramContact({
           <h2 className="mt-4 text-4xl font-extrabold text-[#142236] md:text-5xl">
             {title} <span className="text-[#03C35E]">{titleHighlight}</span>
           </h2>
-          <p className="mt-4 text-gray-600">{description}</p>
+          <CmsRichText html={description} className="mt-4 text-gray-600" />
         </div>
 
         {/* Flip cards */}
@@ -101,9 +102,10 @@ export default function PartnershipProgramContact({
                   </h3>
 
                   {/* mobile: no flip, so show description here */}
-                  <p className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden">
-                    {stepDescription}
-                  </p>
+                  <CmsRichText
+                    html={stepDescription}
+                    className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden"
+                  />
 
                   {/* desktop hint */}
                   <span className="relative mt-2 hidden items-center gap-2 text-xs font-medium uppercase tracking-widest text-gray-400 md:inline-flex">
@@ -123,9 +125,10 @@ export default function PartnershipProgramContact({
                       Step {i + 1} of {steps.length}
                     </p>
                     <h3 className="mt-1 text-xl font-bold">{title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/90">
-                      {stepDescription}
-                    </p>
+                    <CmsRichText
+                      html={stepDescription}
+                      className="mt-3 text-sm leading-relaxed text-white/90"
+                    />
                   </div>
 
                   <span className="relative inline-flex w-fit items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-[#142236]">

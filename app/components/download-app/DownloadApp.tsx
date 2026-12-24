@@ -1,5 +1,6 @@
 "use client";
 
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
@@ -493,7 +494,7 @@ export default function DownloadApp({ content }: DownloadAppProps) {
             </p>
 
             <div className="mt-4 max-w-[620px] text-[10px] leading-[1.7] text-[#303944] min-[375px]:text-[10.5px] min-[430px]:text-[11px] sm:mt-5 sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </div>
 
             <div className="mt-7 grid grid-cols-2 gap-y-7 min-[375px]:mt-8 sm:mt-9 sm:grid-cols-4 sm:gap-y-0 md:mt-10">

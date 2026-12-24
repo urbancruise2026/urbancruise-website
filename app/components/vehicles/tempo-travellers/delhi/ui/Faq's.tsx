@@ -1,5 +1,6 @@
 // // components/vehicles/cars-suvs/delhi/ui/Faq's.tsx
 "use client";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 
 import type { VehicleSectionContent } from "@/app/components/vehicles/types";import React, { useEffect, useRef, useState } from "react";
@@ -325,9 +326,7 @@ export default function Faqs({ content }: Props) {
                 </div>
               </div>
 
-              <p className="relative z-30 mt-4 max-w-[285px] text-[9px] font-medium leading-[1.6] text-[#59636d] sm:max-w-[310px] sm:text-[10px] md:text-[10.5px] lg:max-w-[280px] lg:text-[9px] xl:max-w-[300px] xl:text-[10px]">
-                {description}
-              </p>
+              <CmsRichText html={description} className="relative z-30 mt-4 max-w-[285px] text-[9px] font-medium leading-[1.6] text-[#59636d] sm:max-w-[310px] sm:text-[10px] md:text-[10.5px] lg:max-w-[280px] lg:text-[9px] xl:max-w-[300px] xl:text-[10px]" />
 
               <div className="relative mt-2 h-[230px] w-full max-w-[430px] sm:mt-1 sm:h-[255px] md:h-[275px] lg:absolute lg:bottom-[0px] lg:left-[-24px] lg:mt-0 lg:h-[300px] lg:w-[500px] lg:max-w-none xl:left-[-30px] xl:h-[315px] xl:w-[530px] 2xl:left-[-35px] 2xl:h-[330px] 2xl:w-[550px]">
                 <div className="absolute left-1/2 top-[30px] h-[195px] w-[315px] -translate-x-1/2 rotate-[-7deg] rounded-[50%] border border-[#087F35]/20 sm:top-[34px] sm:h-[215px] sm:w-[350px] md:h-[235px] md:w-[390px] lg:top-[36px] lg:h-[255px] lg:w-[430px] xl:h-[270px] xl:w-[455px] 2xl:h-[280px] 2xl:w-[475px]" />

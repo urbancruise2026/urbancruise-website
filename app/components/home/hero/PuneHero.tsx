@@ -3,6 +3,7 @@
 
 import QuickCallForm from "../../shared/QuickCallForm";
 import Image from "next/image";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface HeroProps {
   content?: {
@@ -65,9 +66,10 @@ export default function PuneHero({ content }: HeroProps) {
             <span className="text-[#03C35E]">{titleHighlight}</span>
           </h1>
 
-          <p className="max-w-md xs:max-w-lg sm:max-w-xl md:max-w-2xl mt-1.5 xs:mt-2 sm:mt-1.5 md:mt-2 lg:mt-2.5 px-3 xs:px-4 text-[10px] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base leading-relaxed font-medium text-gray-600">
-            {description}
-          </p>
+          <CmsRichText
+            html={description}
+            className="max-w-md xs:max-w-lg sm:max-w-xl md:max-w-2xl mt-1.5 xs:mt-2 sm:mt-1.5 md:mt-2 lg:mt-2.5 px-3 xs:px-4 text-[10px] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base leading-relaxed font-medium text-gray-600"
+          />
         </div>
 
         <div className="absolute left-1/2 -translate-x-1/2 z-20 w-full flex items-center justify-center px-2 sm:px-4 top-[52%] xs:top-[51%] sm:top-[30%] md:top-[26%] lg:top-[36%] xl:top-[34%]">

@@ -1,5 +1,6 @@
 // components/vehicles/cars-suvs/delhi/ui/CompressionWithVehicle.tsx
 "use client";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 import type { VehicleSectionContent, VehicleComparisonContent, VehicleComparisonCardContent } from "@/app/components/vehicles/types";import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
@@ -491,7 +492,7 @@ export default function CompressionWithVehicle({
             </p>
 
             <div className="mt-5 max-w-[590px] space-y-3 text-[10px] leading-[1.75] text-[#303944] xs:space-y-4 xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </div>
           </div>
 

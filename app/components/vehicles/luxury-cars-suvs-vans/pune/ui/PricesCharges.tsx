@@ -1,5 +1,6 @@
 // app/components/vehicles/luxury-buses/delhi/ui/PricesCharges.tsx
 "use client";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 import type { VehicleSectionContent } from "@/app/components/vehicles/types";import { getCmsImageAlt } from "@/app/lib/cms-image-alt";
 
@@ -531,7 +532,7 @@ export default function PriceBookingCharges({ content }: PricesChargesProps) {
                 xl:text-base
               "
             >
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </div>
           </div>
 

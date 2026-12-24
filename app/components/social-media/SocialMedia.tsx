@@ -640,10 +640,10 @@ const SocialMedia = () => {
   return (
     <>
       {/* LEFT SIDE - SOCIAL MEDIA Hidden on Mobile & Tablet Visible from lg */}
-      <div className="fixed left-[10px] top-1/2 -translate-y-1/2 z-50 items-center gap-0 hidden lg:flex">
+      <div className="fixed left-0 top-1/2 -translate-y-1/2 z-50 items-center gap-0 hidden lg:flex">
         {/* SOCIAL MEDIA ICONS CONTAINER */}
         <div
-          className={`flex flex-col items-center gap-[10px] z-50 bg-white/20 backdrop-blur-xl backdrop-saturate-150 p-[12px] rounded-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500 ease-in-out ${
+          className={`origin-right flex flex-col items-center gap-[10px] z-50 bg-white/20 backdrop-blur-xl backdrop-saturate-150 p-[12px] rounded-2xl border border-[#078B36]/55 shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500 ease-in-out ${
             isLeftVisible
               ? "opacity-100 scale-100 pointer-events-auto"
               : "opacity-0 scale-75 pointer-events-none absolute"
@@ -656,7 +656,7 @@ const SocialMedia = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={item.name}
-              className={`${item.bg} ${item.hoverBg} group flex h-[45px] w-[45px] items-center justify-center rounded-full text-white shadow-[0_4px_12px_rgba(0,0,0,0.20)] transition-all duration-300 hover:scale-110 hover:shadow-[0_6px_18px_rgba(0,0,0,0.30)] relative`}
+              className={`${item.bg} ${item.hoverBg} group flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white/85 text-white shadow-[0_4px_12px_rgba(0,0,0,0.20)] transition-all duration-300 hover:scale-110 hover:shadow-[0_6px_18px_rgba(0,0,0,0.30)] relative`}
             >
               {/* ICON */}
               <span className="text-[19px] transition-transform duration-300 group-hover:scale-110">
@@ -681,10 +681,10 @@ const SocialMedia = () => {
         {/* LEFT TOGGLE BUTTON */}
         <button
           onClick={toggleLeft}
-          className={`flex h-[60px] w-[20px] items-center justify-center rounded-r-full backdrop-blur-xl backdrop-saturate-150 border border-white/30 shadow-[0_4px_15px_rgba(66,103,178,0.15)] transition-all duration-300 active:scale-95 ${
+          className={`flex h-[60px] w-6 items-center justify-center backdrop-blur-xl backdrop-saturate-150 border shadow-[0_4px_15px_rgba(66,103,178,0.15)] transition-all duration-300 active:scale-95 ${
             !isLeftVisible
-              ? "bg-[#03C35E] text-white rounded-l-full rounded-r-full ml-[-8px]"
-              : "bg-white/20 text-[#03C35E]"
+              ? "border-white/85 bg-[#03C35E] text-white rounded-full"
+              : "-ml-px rounded-full border-l-0 border-[#078B36]/50 bg-white/20 text-[#03C35E]"
           }`}
           aria-label="Toggle social media"
         >
@@ -704,14 +704,14 @@ const SocialMedia = () => {
       </div>
 
       {/* RIGHT SIDE - CONTACT Desktop Only */}
-      <div className="fixed right-[10px] top-1/2 -translate-y-1/2 z-50 items-center gap-0 hidden lg:flex">
+      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 items-center gap-0 hidden lg:flex">
         {/* RIGHT TOGGLE BUTTON */}
         <button
           onClick={toggleRight}
-          className={`flex h-[60px] w-[20px] items-center justify-center rounded-l-full backdrop-blur-xl backdrop-saturate-150 border border-white/30 shadow-[0_4px_15px_rgba(255,165,0,0.15)] transition-all duration-300 active:scale-95 ${
+          className={`flex h-[60px] w-6 items-center justify-center backdrop-blur-xl backdrop-saturate-150 border shadow-[0_4px_15px_rgba(255,165,0,0.15)] transition-all duration-300 active:scale-95 ${
             !isRightVisible
-              ? "bg-[#03C35E] text-white rounded-r-full rounded-l-full mr-[-8px]"
-              : "bg-white/20 text-[#03C35E]"
+              ? "border-white/85 bg-[#03C35E] text-white rounded-full"
+              : "-mr-px rounded-full border-r-0 border-[#078B36]/50 bg-white/20 text-[#03C35E]"
           }`}
           aria-label="Toggle contact"
         >
@@ -731,7 +731,7 @@ const SocialMedia = () => {
 
         {/* CONTACT ICONS CONTAINER */}
         <div
-          className={`flex z-50 flex-col items-center gap-[10px] bg-white/20 backdrop-blur-xl backdrop-saturate-150 p-[12px] rounded-2xl border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500 ease-in-out ${
+          className={`origin-left flex z-50 flex-col items-center gap-[10px] bg-white/20 backdrop-blur-xl backdrop-saturate-150 p-[12px] rounded-2xl border border-[#078B36]/55 shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500 ease-in-out ${
             isRightVisible
               ? "opacity-100 scale-100 pointer-events-auto"
               : "opacity-0 scale-75 pointer-events-none absolute"
@@ -752,7 +752,7 @@ const SocialMedia = () => {
                   : undefined
               }
               aria-label={item.name}
-              className={`group flex h-[45px] w-[45px] items-center justify-center rounded-full bg-[#03C35E] text-white ${item.hoverBg} shadow-[0_4px_12px_rgba(0,0,0,0.20)] transition-all duration-300 hover:scale-110 hover:shadow-[0_6px_18px_rgba(0,0,0,0.30)] relative`}
+              className={`group flex h-[45px] w-[45px] items-center justify-center rounded-full border border-white/85 bg-[#03C35E] text-white ${item.hoverBg} shadow-[0_4px_12px_rgba(0,0,0,0.20)] transition-all duration-300 hover:scale-110 hover:shadow-[0_6px_18px_rgba(0,0,0,0.30)] relative`}
             >
               {/* ICON */}
               <span className="text-[19px] transition-transform duration-300 group-hover:scale-110">

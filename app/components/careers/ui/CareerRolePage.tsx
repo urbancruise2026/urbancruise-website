@@ -4,6 +4,7 @@ import ComingSoon from "@/app/coming-soon";
 import { formatLocationName } from "@/app/lib/location";
 import PageJsonLd from "@/app/components/seo/PageJsonLd";
 import { getCareersContent } from "@/lib/cms";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import type { CareerDepartment, CareerOpening } from "./careerRoles";
 import Hero from "./Hero";
 import CareerOpenings from "./CareerOpenings";
@@ -183,9 +184,10 @@ export default async function CareerRolePage({
               <h2 className="mt-3 text-3xl font-bold text-[#142236] sm:text-4xl">
                 {interpolateCity(opportunity.title)}
               </h2>
-              <p className="mt-5 text-base leading-7 text-gray-600">
-                {interpolateCity(opportunity.description)}
-              </p>
+              <CmsRichText
+                html={interpolateCity(opportunity.description)}
+                className="mt-5 text-base leading-7 text-gray-600"
+              />
 
               <div className="mt-8 grid gap-4 border-t border-gray-100 pt-6 sm:grid-cols-2">
                 <div>

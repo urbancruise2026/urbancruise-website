@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Condensed } from "next/font/google";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 const robotoCondensed = Roboto_Condensed({
   subsets: ["latin"],
@@ -168,16 +169,15 @@ export default function SafariZones({
             )}
           </p>
 
-          <p
-            className={`${robotoCondensed.className} mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base`}
-          >
-            {readText(
+          <CmsRichText
+            html={readText(
               section.description,
               variant === "char-dham"
                 ? "Plan a pilgrimage to the four sacred shrines of Yamunotri, Gangotri, Kedarnath, and Badrinath in the Garhwal Himalayas."
                 : "Discover Corbett’s popular safari zones, offering thrilling wildlife sightings, diverse landscapes, and unforgettable jungle experiences for nature lovers and adventure seekers",
             )}
-          </p>
+            className={`${robotoCondensed.className} mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base`}
+          />
         </div>
 
         {/* Cards */}
@@ -220,9 +220,10 @@ export default function SafariZones({
                     <h3 className="mt-2 text-4xl font-bold">{zone.name}</h3>
                     <span className="mt-2 block h-[3px] w-20 rounded bg-[#F7941E] transition-all duration-300 group-hover:w-36" />
 
-                    <p className="mt-5 text-[16px] leading-7 text-[#4B5563]">
-                      {zone.description}
-                    </p>
+                    <CmsRichText
+                      html={zone.description}
+                      className="mt-5 text-[16px] leading-7 text-[#4B5563]"
+                    />
 
                     {/* Info pills */}
                     <div className="mt-6 flex flex-wrap gap-3 text-sm text-[#142236]">

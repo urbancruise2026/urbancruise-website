@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 import DeferredSection from "@/app/components/shared/DeferredSection";
 import SectionSkeleton from "@/app/components/shared/SectionSkeleton";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import type { VehicleRentalServiceContent } from "@/app/components/VehicleRentalServiceInIndiaSelector";
 import type { TrustedPartnerContent } from "../../ourtrustedpartner/OurTrustedPartner";
 import type { HeroProps } from "./Hero";
@@ -204,9 +205,10 @@ export default function FaqsPageLayout({
                         </button>
 
                         {active && (
-                          <p className="mx-4 mb-3 mt-1 rounded-xl bg-[#142236] p-5 leading-relaxed text-white/90 lg:hidden">
-                            {faq.answer}
-                          </p>
+                          <CmsRichText
+                            html={faq.answer}
+                            className="mx-4 mb-3 mt-1 rounded-xl bg-[#142236] p-5 leading-relaxed text-white/90 lg:hidden"
+                          />
                         )}
                       </li>
                     );
@@ -230,9 +232,10 @@ export default function FaqsPageLayout({
                       <h3 className="mt-5 text-3xl font-bold leading-tight">
                         {selected.question}
                       </h3>
-                      <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
-                        {selected.answer}
-                      </p>
+                      <CmsRichText
+                        html={selected.answer}
+                        className="mt-5 max-w-xl text-lg leading-relaxed text-white/75"
+                      />
                     </div>
 
                     <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">

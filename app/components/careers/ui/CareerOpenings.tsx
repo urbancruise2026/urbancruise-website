@@ -6,6 +6,7 @@ import { FaMapMarkerAlt } from "react-icons/fa";
 import { formatLocationName } from "@/app/lib/location";
 import type { CareerOpening } from "./careerRoles";
 import JobApplicationModal from "./JobApplicationModal";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface CareerOpeningsProps {
   openings: readonly CareerOpening[];
@@ -96,9 +97,10 @@ export default function CareerOpenings({
                   <p className="text-xs font-medium uppercase text-[#142236]">
                     Description
                   </p>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                    {opening.description}
-                  </p>
+                  <CmsRichText
+                    html={opening.description}
+                    className="mt-1.5 text-sm leading-6 text-slate-600"
+                  />
                 </div>
 
                 <button

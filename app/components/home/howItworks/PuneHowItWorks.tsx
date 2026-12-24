@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { HowItWorksSelectorProps } from "../../HowItWorksSelector";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 const GREEN = "#03C35E";
 const ORANGE = "#F7941E";
@@ -203,9 +204,10 @@ export default function PuneHowItWorks({ content }: HowItWorksSelectorProps) {
                     />
                   </div>
 
-                  <p className="mx-auto mt-auto max-w-[280px] text-[14px] font-medium leading-[1.55] text-[#4B5563] sm:text-[15px] lg:text-[16px]">
-                    {step.description}
-                  </p>
+                  <CmsRichText
+                    html={step.description}
+                    className="mx-auto mt-auto max-w-[280px] text-[14px] font-medium leading-[1.55] text-[#4B5563] sm:text-[15px] lg:text-[16px]"
+                  />
                 </div>
               </div>
             ))}

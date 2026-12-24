@@ -1,6 +1,7 @@
 
 "use client";
 
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { FaHandHoldingUsd, FaStar } from "react-icons/fa";
@@ -213,7 +214,7 @@ export default function PuneVehicleForEveryBudget({
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
             >
-              <p>{description}</p>
+              <CmsRichText html={description} />
             </motion.div>
           </div>
 

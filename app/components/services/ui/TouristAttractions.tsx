@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from "next/image";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 const attractions: AttractionContent[] = [
   {
@@ -46,28 +47,37 @@ function readText(value: unknown, fallback: string): string {
 // --- Custom Component for Read More functionality ---
 function ReadMoreText({ text, limit = 116 }: { text: string; limit?: number }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const plainText = text.replace(/<[^>]*>/g, " ").trim();
 
-  // If text is shorter than limit, just show it
-  if (text.length <= limit) {
-    return <p className="text-gray-300 text-sm leading-relaxed">{text}</p>;
+  if (plainText.length <= limit) {
+    return (
+      <CmsRichText
+        html={text}
+        className="text-sm leading-relaxed text-gray-300"
+      />
+    );
   }
 
-  // Truncate text logic
-  const displayText = isExpanded ? text : `${text.substring(0, limit).trim()}...`;
-
   return (
-    <p className="text-gray-300 text-sm leading-relaxed">
-      {displayText}
+    <div>
+      <CmsRichText
+        html={text}
+        className={`text-sm leading-relaxed text-gray-300 ${
+          isExpanded ? "" : "line-clamp-4"
+        }`}
+      />
       <button
+        type="button"
         onClick={(e) => {
           e.preventDefault(); // Prevents card click if the whole card is clickable
           setIsExpanded(!isExpanded);
         }}
-        className="ml-1 font-semibold text-white transition-colors hover:text-[#F7941E] focus:outline-none"
+        aria-expanded={isExpanded}
+        className="mt-1 font-semibold text-white transition-colors hover:text-[#F7941E] focus:outline-none"
       >
         {isExpanded ? 'Read Less' : 'Read More'}
       </button>
-    </p>
+    </div>
   );
 }
 
@@ -121,12 +131,13 @@ export default function TouristAttractions({
             {readText(section.subtitle, "Make More of Your Corbett Getaway")}
           </p>
 
-          <p className="mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base">
-            {readText(
+          <CmsRichText
+            html={readText(
               section.description,
               "Discover beautiful hill stations, peaceful lakes, and scenic getaways around Jim Corbett National Park. Add a memorable day trip to your wildlife adventure and explore more of Uttarakhand.",
             )}
-          </p>
+            className="mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base"
+          />
         </div>
 
         {/* --- Card Grid --- */}

@@ -14,6 +14,7 @@ import type {
   HiringProcessContent,
   HiringProcessIcon,
 } from "../types";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface HiringProcessProps {
   content?: HiringProcessContent;
@@ -69,7 +70,7 @@ export default function HiringProcess({ content }: HiringProcessProps) {
           <h2 className="mt-4 text-4xl font-extrabold text-[#142236] md:text-5xl">
             {title} <span className="text-[#03C35E]">{titleHighlight}</span>
           </h2>
-          <p className="mt-4 text-gray-600">{description}</p>
+          <CmsRichText html={description} className="mt-4 text-gray-600" />
         </div>
 
         {/* Stepper */}
@@ -155,7 +156,10 @@ export default function HiringProcess({ content }: HiringProcessProps) {
               <h3 className="mt-2 text-3xl font-bold text-[#142236] sm:text-4xl">
                 {current.title}
               </h3>
-              <p className="mt-3 leading-relaxed text-gray-600">{current.text}</p>
+              <CmsRichText
+                html={current.text}
+                className="mt-3 leading-relaxed text-gray-600"
+              />
             </div>
           </div>
 

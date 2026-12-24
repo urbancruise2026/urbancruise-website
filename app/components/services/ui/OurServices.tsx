@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getVehicleUrl } from "@/app/lib/vehicleUrlMappings";
 import type { ServiceLocation } from "./types";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface ServiceCard {
   title: string;
@@ -102,9 +103,10 @@ export default function OurServices({
           <h2 className="text-3xl font-extrabold tracking-tight text-[#142236] sm:text-4xl lg:text-5xl">
             {section.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-            {section.description}
-          </p>
+          <CmsRichText
+            html={section.description}
+            className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base"
+          />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -133,9 +135,10 @@ export default function OurServices({
                   <h3 className="text-lg font-bold text-[#142236] transition-colors group-hover:text-[#188A31]">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    {card.description}
-                  </p>
+                  <CmsRichText
+                    html={card.description}
+                    className="mt-2 text-sm leading-6 text-slate-600"
+                  />
                   <span className="mt-4 inline-block text-sm font-semibold text-[#188A31]">
                     Explore vehicles
                   </span>

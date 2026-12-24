@@ -1,0 +1,77 @@
+.positioningCanvas {
+  container-type: size;
+}
+
+.leftPanel {
+  background-color: var(--popup-left-background, #bdeaff);
+}
+
+.formPanel {
+  background-color: var(--popup-form-background, #ffffff);
+}
+
+.headingText {
+  color: var(--popup-heading-text, #078b36);
+}
+
+.bodyText {
+  color: var(--popup-body-text, #142236);
+}
+
+.offerAccentText {
+  color: var(--popup-offer-accent, #078b36);
+}
+
+.offerAccentBackground {
+  background-color: var(--popup-offer-accent, #078b36);
+}
+
+.submitButton {
+  background-color: var(--popup-button-background, #078b36);
+}
+
+.formField {
+  background-color: var(--popup-field-background, #ffffff);
+  border-color: var(--popup-field-border, #cbd5e1);
+}
+
+.formField:focus-within {
+  border-color: var(--popup-offer-accent, #078b36);
+}
+
+.vehicleApproach {
+  animation: vehicle-approach 1.4s linear 0.2s both;
+  transform-origin: center bottom;
+}
+
+@keyframes vehicle-approach {
+  0% {
+    transform: scale(0.72);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicleApproach {
+    animation: none;
+  }
+}
+
+.positionedItem {
+  transform: translate(
+    var(--popup-mobile-x, 0cqw),
+    var(--popup-mobile-y, 0cqh)
+  );
+}
+
+@media (min-width: 640px) {
+  .positionedItem {
+    transform: translate(
+      var(--popup-desktop-x, 0cqw),
+      var(--popup-desktop-y, 0cqh)
+    );
+  }
+}

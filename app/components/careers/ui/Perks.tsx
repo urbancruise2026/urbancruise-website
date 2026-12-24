@@ -11,6 +11,7 @@ import {
 import type { IconType } from "react-icons";
 import { CAREER_DEPARTMENTS } from "./careerRoles";
 import type { CareerDepartmentId, CareerPerksContent } from "../types";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 interface PerksProps {
   location: string;
@@ -64,9 +65,7 @@ export default function Perks({ content, location }: PerksProps) {
           <h2 className="mt-4 text-4xl font-extrabold text-[#142236] md:text-5xl">
             {title} <span className="text-[#03C35E]">{titleHighlight}</span>
           </h2>
-          <p className="mt-4 text-gray-600">
-            {description}
-          </p>
+          <CmsRichText html={description} className="mt-4 text-gray-600" />
         </div>
 
         {/* Flip cards */}
@@ -101,9 +100,10 @@ export default function Perks({ content, location }: PerksProps) {
                     </h3>
 
                     {/* mobile: no flip, so show description + CTA here */}
-                    <p className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden">
-                      {department.departmentDescription}
-                    </p>
+                    <CmsRichText
+                      html={department.departmentDescription}
+                      className="relative mt-2 text-sm leading-relaxed text-gray-600 md:hidden"
+                    />
                     <span className="relative mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#03C35E] md:hidden">
                       {cardLinkLabel} <span aria-hidden>→</span>
                     </span>
@@ -128,9 +128,10 @@ export default function Perks({ content, location }: PerksProps) {
                       <h3 className="mt-1 text-2xl font-bold">
                         {department.departmentTitle}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-white/90">
-                        {department.departmentDescription}
-                      </p>
+                      <CmsRichText
+                        html={department.departmentDescription}
+                        className="mt-3 text-sm leading-relaxed text-white/90"
+                      />
                     </div>
 
                     <span className="relative inline-flex w-fit items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-[#142236]">

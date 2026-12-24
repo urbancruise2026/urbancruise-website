@@ -1,6 +1,7 @@
 "use client";
 
 import type { VehicleSectionContent, VehiclePageMeta } from "@/app/components/vehicles/types";import Image from "next/image";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 import QuickCallForm from "../../../../shared/QuickCallForm";
 
@@ -87,16 +88,12 @@ export default function Hero({ content, meta }: HeroProps) {
             <span className="text-[#03C35E]">{titleHighlight}</span>
           </h1>
 
-          <p
-            className="
+          <CmsRichText html={description} className="
               max-w-md xs:max-w-lg sm:max-w-xl md:max-w-2xl
               mt-1.5 xs:mt-2 sm:mt-1.5 md:mt-2 lg:mt-2.5 px-3 xs:px-4
               text-[10px] xs:text-[11px] sm:text-[11px] md:text-xs
               lg:text-sm xl:text-base leading-relaxed font-medium text-gray-600
-            "
-          >
-            {description}
-          </p>
+            " />
         </div>
 
         {/* VEHICLES IMAGE */}

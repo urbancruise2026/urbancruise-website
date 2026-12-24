@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Roboto_Condensed } from "next/font/google";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 
 const robotoCondensed = Roboto_Condensed({
   subsets: ["latin"],
@@ -384,14 +385,13 @@ export default function SafariTypes({ content }: { content?: unknown }) {
             {readText(section.subtitle, "Find Your Perfect Jungle Adventure")}
           </p>
 
-          <p
-            className={`${robotoCondensed.className} mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base`}
-          >
-            {readText(
+          <CmsRichText
+            html={readText(
               section.description,
               "Choose from multiple safari experiences. Advance booking is strongly recommended as slots fill up fast.",
             )}
-          </p>
+            className={`${robotoCondensed.className} mt-5 max-w-[900px] text-[10px] leading-[1.75] text-[#303944] xs:text-[11px] sm:text-[11px] md:text-xs lg:text-sm xl:text-base`}
+          />
         </div>
 
         <div className={robotoCondensed.className}>

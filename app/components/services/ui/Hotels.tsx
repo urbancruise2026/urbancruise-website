@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { FaHotel, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { getLocationConfig } from "@/app/lib/locationConfig";
+import CmsRichText from "@/app/components/shared/CmsRichText";
 import type { ServiceLocation } from "./types";
 import { isRecord, readRecords, readText } from "./cms-content";
 
@@ -67,23 +68,34 @@ const charDhamHotels: HotelContent[] = [
 function ReadMoreText({ text }: { text: string }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const limit = 100;
+  const plainText = text.replace(/<[^>]*>/g, " ").trim();
 
-  if (text.length <= limit) {
-    return <p className="text-sm leading-relaxed text-gray-200">{text}</p>;
+  if (plainText.length <= limit) {
+    return (
+      <CmsRichText
+        html={text}
+        className="text-sm leading-relaxed text-gray-200"
+      />
+    );
   }
 
   return (
-    <p className="text-sm leading-relaxed text-gray-200">
-      {isExpanded ? text : `${text.substring(0, limit).trim()}...`}
+    <div>
+      <CmsRichText
+        html={text}
+        className={`text-sm leading-relaxed text-gray-200 ${
+          isExpanded ? "" : "line-clamp-3"
+        }`}
+      />
       <button
         type="button"
         onClick={() => setIsExpanded((expanded) => !expanded)}
-        className="ml-1 font-semibold text-white transition-colors hover:text-[#F7941E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="mt-1 font-semibold text-white transition-colors hover:text-[#F7941E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         aria-expanded={isExpanded}
       >
         {isExpanded ? "Read Less" : "Read More"}
       </button>
-    </p>
+    </div>
   );
 }
 
