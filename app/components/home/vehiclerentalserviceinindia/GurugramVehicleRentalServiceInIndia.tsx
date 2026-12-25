@@ -7,7 +7,6 @@ import CmsRichText from "@/app/components/shared/CmsRichText";
 import React from "react";
 import { motion } from "framer-motion";
 import IndiaMap from "./Map";
-import GurugramServiceCard from "./GurugramServiceCard";
 import type { VehicleRentalServiceProps } from "@/app/components/VehicleRentalServiceInIndiaSelector";
 
 export default function GurugramVehicleRentalServiceInIndia({
@@ -78,8 +77,6 @@ export default function GurugramVehicleRentalServiceInIndia({
           </motion.div>
         </div>
       </section>
-
-      <GurugramServiceCard content={content} />
     </>
   );
 }
