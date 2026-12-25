@@ -9,7 +9,6 @@ import CmsRichText from "@/app/components/shared/CmsRichText";
 import React from "react";
 import { motion } from "framer-motion";
 import IndiaMap from "./Map";
-import PuneServiceCard from "./PuneServiceCard";
 import type { VehicleRentalServiceProps } from "@/app/components/VehicleRentalServiceInIndiaSelector";
 
 export default function PuneVehicleRentalServiceInIndia({
@@ -80,8 +79,6 @@ export default function PuneVehicleRentalServiceInIndia({
           </motion.div>
         </div>
       </section>
-
-      <PuneServiceCard content={content} />
     </>
   );
 }

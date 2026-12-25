@@ -10,22 +10,18 @@ if (!["dev", "build"].includes(command)) {
 
 const rootDir = path.resolve(__dirname, "..");
 const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
-const wasmDir = path.join(
-  rootDir,
-  "node_modules",
-  "@next",
-  "swc-wasm-nodejs"
-);
+const nextArgs = [nextBin, command];
+
+if (command === "build") {
+  nextArgs.push("--webpack");
+}
 
 const child = spawn(
   process.execPath,
-  [nextBin, command, "--webpack"],
+  nextArgs,
   {
     cwd: rootDir,
-    env: {
-      ...process.env,
-      NEXT_TEST_WASM_DIR: wasmDir,
-    },
+    env: process.env,
     stdio: "inherit",
   }
 );
