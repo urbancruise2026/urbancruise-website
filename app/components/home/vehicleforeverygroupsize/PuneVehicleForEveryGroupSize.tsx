@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import Image from "next/image";
@@ -7,14 +5,13 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import {
-  FaSnowflake,
   FaMapMarkerAlt,
   FaSuitcase,
   FaCalendarAlt,
-  FaUser,
   FaTimes,
 } from "react-icons/fa";
-import { MdSettings, MdLuggage } from "react-icons/md";
+import { MdVerifiedUser } from "react-icons/md";
+import { TbSnowflake } from "react-icons/tb";
 import { motion } from "framer-motion";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { getLocationConfig } from "@/app/lib/locationConfig";
@@ -32,7 +29,6 @@ import VehicleGroupSizeCategorySlider, {
 
 const GREEN = "#03C35E";
 const ORANGE = "#F7941E";
-const MotionLink = motion.create(Link);
 
 function QuickCallDialog({ onClose }: { onClose: () => void }) {
   useEffect(() => {
@@ -415,108 +411,78 @@ function CurvedGallery({
     };
   }, [safeImages.length]);
 
-  const getDisplayImages = () => {
-    const total = safeImages.length;
-    return [
-      safeImages[(currentIndex - 1 + total) % total],
-      safeImages[currentIndex],
-      safeImages[(currentIndex + 1) % total],
-    ];
-  };
-
-  const getDisplayAlts = () => {
-    if (!alts || alts.length === 0) {
-      return [
-        `${vehicleName || "Vehicle"} - previous image`,
-        `${vehicleName || "Vehicle"} - main image`,
-        `${vehicleName || "Vehicle"} - next image`,
-      ];
-    }
-    const total = alts.length;
-    return [
-      alts[(currentIndex - 1 + total) % total] || `${vehicleName} - previous`,
-      alts[currentIndex] || `${vehicleName} - main`,
-      alts[(currentIndex + 1) % total] || `${vehicleName} - next`,
-    ];
-  };
-
-  const displayImages = getDisplayImages();
-  const displayAlts = getDisplayAlts();
+  const total = safeImages.length;
+  const positions = [
+    (currentIndex - 1 + total) % total,
+    currentIndex,
+    (currentIndex + 1) % total,
+  ];
+  const displayImages = positions.map((p) => safeImages[p]);
+  const displayAlts = positions.map(
+    (p, i) =>
+      alts?.[p] ||
+      `${vehicleName || "Vehicle"} - ${["previous", "main", "next"][i]} image`
+  );
 
   const nextSlide = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setCurrentIndex((prev) => (prev + 1) % safeImages.length);
+    setCurrentIndex((prev) => (prev + 1) % total);
   };
 
   const prevSlide = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setCurrentIndex((prev) => (prev - 1 + safeImages.length) % safeImages.length);
+    setCurrentIndex((prev) => (prev - 1 + total) % total);
   };
+
+  const tile =
+    "absolute top-0 h-[75px] w-[34%] overflow-hidden rounded-2xl border-[3px] border-white md:h-[85px] xl:h-[95px]";
+  const layout = [
+    { pos: "left-0 z-10", clip: "polygon(0% 0%, 100% 0%, 100% 90%, 0% 100%)" },
+    { pos: "left-1/2 z-20 -translate-x-1/2", clip: "polygon(0% 0%, 100% 0%, 100% 90%, 0% 90%)" },
+    { pos: "right-0 z-10", clip: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 90%)" },
+  ];
+  const arrow = `absolute top-10 z-30 -translate-y-1/2 rounded-full bg-[#F7941E] p-1 text-white transition-all duration-300 hover:bg-[#E8840A] hover:scale-110 hover:shadow-lg sm:p-1.5 md:p-1 ${
+    isHovered ? "opacity-100" : "opacity-0"
+  }`;
 
   return (
     <div
-      className="relative w-full px-3 pt-5 pb-0 sm:px-3"
+      className="relative w-full px-3 sm:px-4"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="relative flex h-[65px] w-full items-end justify-center sm:h-[72px] md:h-[82px] xl:h-[105px]">
-        <div
-          className="absolute left-0 top-[-8%] z-10 h-[75px] w-[34%] overflow-hidden rounded-2xl border-[3px] border-white sm:h-[75px] sm:w-[31%] md:h-[85px] md:w-[32%] xl:h-[95px] xl:w-[34%]"
-          style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 90%, 0% 100%)" }}
-        >
-          <Image
-            src={displayImages[0]}
-            alt={displayAlts[0]}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
+      <div className="relative h-[75px] w-full md:h-[85px] xl:h-[95px]">
+        {layout.map((item, i) => (
+          <div
+            key={item.pos}
+            className={`${tile} ${item.pos}`}
+            onClick={i === 1 ? nextSlide : undefined}
+            style={{ clipPath: item.clip }}
+          >
+            <Image
+              src={displayImages[i]}
+              alt={displayAlts[i]}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        ))}
 
-        <div
-          className="absolute left-1/2 top-[-8%] z-20 h-[75px] w-[34%] -translate-x-1/2 overflow-hidden rounded-2xl border-[3px] border-white sm:h-[75px] sm:w-[31%] md:h-[85px] md:w-[32%] xl:h-[95px] xl:w-[34%]"
-          onClick={nextSlide}
-          style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 90%, 0% 90%)" }}
-        >
-          <Image
-            src={displayImages[1]}
-            alt={displayAlts[1]}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-
-        <div
-          className="absolute right-0 top-[-8%] z-10 h-[75px] w-[34%] overflow-hidden rounded-2xl border-[3px] border-white sm:h-[75px] sm:w-[31%] md:h-[85px] md:w-[32%] xl:h-[95px] xl:w-[34%]"
-          style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 90%)" }}
-        >
-          <Image
-            src={displayImages[2]}
-            alt={displayAlts[2]}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
-        </div>
-
-        {safeImages.length > 1 && (
+        {total > 1 && (
           <>
             <button
+              type="button"
               onClick={prevSlide}
-              className={`absolute left-[-8px] top-10 z-30 -translate-y-1/2 rounded-full bg-[#F7941E] p-1 text-white transition-all duration-300 hover:bg-[#E8840A] hover:scale-110 hover:shadow-lg sm:left-[-4px] sm:p-1.5 md:left-0 md:p-1 ${
-                isHovered ? "opacity-100" : "opacity-0"
-              }`}
+              className={`${arrow} left-[-8px] sm:left-[-4px] md:left-0`}
               aria-label="Previous image"
             >
               <IoIosArrowBack className="h-3 w-3 sm:h-4 sm:w-4" />
             </button>
-
             <button
+              type="button"
               onClick={nextSlide}
-              className={`absolute right-[-8px] top-10 z-30 -translate-y-1/2 rounded-full bg-[#F7941E] p-1 text-white transition-all duration-300 hover:bg-[#E8840A] hover:scale-110 hover:shadow-lg sm:right-[-4px] sm:p-1.5 md:right-0 md:p-1 ${
-                isHovered ? "opacity-100" : "opacity-0"
-              }`}
+              className={`${arrow} right-[-8px] sm:right-[-4px] md:right-0`}
               aria-label="Next image"
             >
               <IoIosArrowForward className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -529,23 +495,60 @@ function CurvedGallery({
 }
 
 // ============================================================
+// CUSTOM ICONS (screenshot jaise)
+// ============================================================
+function SeatIcon() {
+  return (
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M17 3.5 16.4 5" strokeWidth="4.2" />
+      <path d="M15 9.5 12.5 15.5H5" strokeWidth="4" />
+      <path d="M4.5 20.5h11" strokeWidth="2.6" />
+    </svg>
+  );
+}
+
+function GearIcon() {
+  return (
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M5 4v16M12 4v16M19 4v16M5 12h14" fill="none" stroke="currentColor" strokeWidth="2" />
+      {[5, 12, 19].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="4" r="2.4" />
+          <circle cx={x} cy="20" r="2.4" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// ============================================================
 // FEATURE ICON MAPPER
 // ============================================================
 function getFeatureIcon(label: string) {
   const l = (label || "").toLowerCase();
-  if (l.includes("seat") || l.includes("passenger")) return <FaUser />;
-  if (l.includes("ac") || l.includes("air") || l.includes("cool"))
-    return <FaSnowflake />;
+  if (l.includes("well")) return <MdVerifiedUser />;
+  if (l.includes("seat") || l.includes("passenger"))
+    return <SeatIcon />;
   if (l.includes("gps") || l.includes("location") || l.includes("map"))
     return <FaMapMarkerAlt />;
-  if (l.includes("luggage") || l.includes("bag")) return <MdLuggage />;
-  if (l.includes("manual") || l.includes("auto")) return <MdSettings />;
+  if (l.includes("luggage") || l.includes("bag")) return <FaSuitcase />;
+  if (l.includes("manual") || l.includes("auto")) return <GearIcon />;
+  if (l === "ac" || l.includes("air") || l.includes("cool"))
+    return <TbSnowflake strokeWidth={1.9} />;
   return <FaSuitcase />;
 }
 
 // ============================================================
 // VEHICLE CARD
+// Sizes "cqw" (card width ka %) mein hain, isliye har width par
+// screenshot jaisa proportion rehta hai. 430px se chhote card par
+// dono columns upar-neeche ho jate hain.
 // ============================================================
+const CARD_CITY = "Pune";
+// Car photo ke chaaron taraf white space ko kaatne ke liye zoom.
+// Photo pehle se tight cropped ho to 1 rakhein.
+const MAIN_IMAGE_ZOOM = 1.3;
+
 function VehicleCard({
   vehicle,
   index,
@@ -556,7 +559,11 @@ function VehicleCard({
   const [isQuickCallOpen, setIsQuickCallOpen] = useState(false);
   const features = Array.isArray(vehicle.features) ? vehicle.features : [];
   const gallery = Array.isArray(vehicle.gallery) ? vehicle.gallery : [];
+  const amenities = [...features.slice(0, 5), { label: "Well-Maintained" }];
   const callPhone = getLocationConfig("pune").phone.replace(/\s/g, "");
+
+  const bookClass =
+    "h-[max(36px,6cqw)] items-center justify-center gap-[1cqw] whitespace-nowrap rounded-full bg-[#FF8A0D] text-[length:max(10px,1.95cqw)] font-extrabold text-white shadow-[0_4px_12px_rgba(247,148,30,0.35)] transition-colors hover:bg-[#E8840A]";
 
   return (
     <motion.div
@@ -564,50 +571,27 @@ function VehicleCard({
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       viewport={{ once: true, margin: "-50px" }}
-      whileHover={{
-        boxShadow: "0 20px 60px rgba(0,0,0,0.15)",
-        transition: { duration: 0.3, ease: "easeOut" },
-      }}
-      className="group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] p-1.5 border border-[#E8E8E8] bg-white shadow-[0_8px_35px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
+      className="group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border border-[#E8E8E8] bg-white shadow-[0_8px_35px_rgba(0,0,0,0.08)] transition-shadow duration-300 [container-type:inline-size] hover:shadow-[0_20px_60px_rgba(0,0,0,0.15)]"
     >
-      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-3xl bg-white">
-        <motion.div
-          className="relative h-full w-full"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.4 }}
-        >
-          <Image
-            src={vehicle.mainImage || "/images/vehicleforeverygroupsize/7.jpeg"}
-            alt={vehicle.mainImageAlt || vehicle.name}
-            fill
-            className="object-cover"
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1535px) 50vw, 33vw"
-            priority={index < 2}
-          />
-        </motion.div>
+      <div className="absolute right-0 top-0 z-30 h-[45px] w-[120px] sm:h-[50px]">
+        <CurvedShapeLogo width={120} height={50} className="h-full w-full" />
+      </div>
 
-        <div className="absolute bottom-0 left-0 right-0 z-20 h-[12%] bg-gradient-to-t from-white via-white/70 to-transparent" />
-
-        <motion.div
-          className="absolute right-0 top-0 z-30 h-[45px] sm:h-[50px] w-[120px]"
-          initial={{ x: 20, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          <CurvedShapeLogo
-            width={120}
-            height={50}
-            color="#ffffff"
-            logoSrc="/images/logo.webp"
-            logoWidth={80}
-            logoHeight={42}
-            className="h-full w-full"
-          />
-        </motion.div>
+      {/* Main image */}
+      <div className="relative mt-[0.5cqw] aspect-[2/1] w-full overflow-hidden">
+        <Image
+          src={vehicle.mainImage || "/images/vehicleforeverygroupsize/7.jpeg"}
+          alt={vehicle.mainImageAlt || vehicle.name}
+          fill
+          className="object-contain"
+          style={{ transform: `scale(${MAIN_IMAGE_ZOOM})` }}
+          sizes="(max-width: 639px) 100vw, 50vw"
+          priority={index < 2}
+        />
       </div>
 
       {gallery.length > 0 && (
-        <div className="relative z-20 -mt-5 px-0 pb-3">
+        <div className="relative z-20 pt-3">
           <CurvedGallery
             images={gallery}
             alts={vehicle.galleryAlts}
@@ -616,125 +600,94 @@ function VehicleCard({
         </div>
       )}
 
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 px-2.5 pt-4 sm:px-2.5 sm:pt-3 md:px-2.5 md:pt-3 lg:-mt-6 xl:px-2.5 xl:pt-4 2xl:px-2.5 2xl:pt-4">
-        <div className="min-w-0">
-          <h3 className="line-clamp-2 text-[20px] font-extrabold leading-tight tracking-[-0.04em] text-[#142236] min-[375px]:text-[21px] sm:text-[18px] lg:text-[22px]">
-            {vehicle.name}
+      {/* Title + tagline */}
+      <div className="px-3 pt-4 text-center sm:px-4">
+          <h3 className="text-[17px] font-extrabold leading-tight tracking-[-0.03em] text-[#142236] sm:text-[19px] xl:text-[24px]">
+            {/on rent|rental/i.test(vehicle.name)
+              ? vehicle.name
+              : `${vehicle.name} on Rent in ${CARD_CITY}`}
           </h3>
-          <div className="mt-2.5 flex items-center gap-2">
-            <span className="h-px w-4 shrink-0 bg-gray-400" />
-            <p className="truncate text-[10px] font-medium text-[#263449] sm:text-[11px] md:text-xs">
+          <div className="mt-1.5 flex items-center justify-center gap-3">
+            <span className="h-[1.5px] w-[7cqw] shrink-0 bg-[#4C9A5F]" />
+            <p className="min-w-0 text-[10px] font-medium text-[#263449] sm:text-xs xl:text-sm">
               {vehicle.tagline}
             </p>
-            <span className="h-px w-4 shrink-0 bg-gray-400" />
+            <span className="h-[1.5px] w-[7cqw] shrink-0 bg-[#4C9A5F]" />
           </div>
-        </div>
-
-        <div className="shrink-0 text-right">
-          <div className="text-[10px] font-medium text-[#1D2939] sm:text-[11px] md:text-xs">
-            Starting from
-          </div>
-          <div className="mt-2.5 flex items-baseline justify-end gap-1">
-            <span className="text-[24px] font-black leading-none text-[#078B5A] sm:text-[24px] lg:text-[28px] xl:text-[32px]">
-              ₹{vehicle.price}
-            </span>
-            <span className="text-[10px] font-bold text-[#1D2939] sm:text-xs">
-              /km
-            </span>
-          </div>
-        </div>
       </div>
 
-      {features.length > 0 && (
-        <div className="mx-4 mt-3 grid grid-cols-5 overflow-hidden rounded-[17px] border border-[#E8E8E8] bg-white shadow-[0_5px_20px_rgba(0,0,0,0.06)] sm:mx-5 sm:mt-4">
-          {features.map((feature, featureIndex) => {
-            const color = feature.color || GREEN;
-            return (
-              <motion.div
-                key={`${feature.label}-${featureIndex}`}
-                whileHover={{
-                  y: -4,
-                  backgroundColor: `${color}15`,
-                  transition: { duration: 0.2 },
-                }}
-                className={`flex min-w-0 flex-col items-center justify-center gap-1 px-1 py-2.5 sm:gap-0.5 sm:py-1.5 ${
-                  featureIndex !== features.length - 1
-                    ? "border-r border-[#E5E5E5]"
-                    : ""
-                }`}
-              >
-                <div
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 sm:h-5 sm:w-5"
-                  style={{ backgroundColor: `${color}18`, color }}
-                >
-                  <span className="text-[14px] sm:text-[12px]">
-                    {getFeatureIcon(feature.label)}
-                  </span>
-                </div>
-                <span className="min-w-0 max-w-full truncate whitespace-nowrap text-center text-[7px] font-semibold text-[#111827] min-[375px]:text-[8px] sm:text-[9px] md:text-[9px]">
-                  {feature.label}
+      {/* Price + description (left), amenities + buttons (right) */}
+      <div className="grid flex-1 grid-cols-[60%_minmax(0,1fr)] px-[1.8cqw] pb-[2.5cqw] pt-[3cqw] [@container(max-width:429px)]:grid-cols-1 [@container(max-width:429px)]:gap-3">
+        <div className="flex min-w-0 flex-col">
+          {/* Price badge */}
+          <div className="flex items-center self-start pl-[0.8cqw]">
+            <span className="relative isolate flex h-[max(24px,5.3cqw)] items-center pl-[1.2cqw] pr-[3.6cqw] text-[length:max(10px,2.4cqw)] font-bold text-white">
+              <span className="absolute inset-0 -z-10 -skew-x-[18deg] rounded-[1.4cqw] bg-[#0B6B1D]" />
+              Starting from
+            </span>
+            <span className="relative isolate z-10 -ml-[1.6cqw] flex h-[max(32px,6.9cqw)] items-center pl-[2.6cqw] pr-[2.2cqw] text-[#111111] [text-shadow:0_2px_2px_rgba(0,0,0,0.3)]">
+              <span className="absolute inset-0 -z-10 -skew-x-[18deg] rounded-[1.2cqw] bg-[#FF8A0D]" />
+              <span className="flex items-baseline">
+                <span className="text-[length:max(19px,4.5cqw)] font-extrabold leading-none">
+                  ₹{vehicle.price}
                 </span>
-              </motion.div>
-            );
-          })}
-        </div>
-      )}
+                <span className="text-[length:max(12px,2.9cqw)] font-bold">/km</span>
+              </span>
+            </span>
+          </div>
 
-      {vehicle.description && (
-        <div className="px-4 pt-3 sm:px-5 sm:pt-3 xl:pt-4">
-          <div className="text-justify text-[10px] font-medium leading-[1.6] text-[#344054] min-[375px]:text-[10.5px] sm:text-[11px] md:text-xs lg:text-[13px]">
+          <div className="mt-2.5 flex-1 border-r-2 border-[#078B3A]/25 pr-2 text-justify text-[10px] font-medium leading-[1.6] text-[#344054] sm:text-[11px] xl:text-[13px] [@container(max-width:429px)]:border-r-0 [@container(max-width:429px)]:pr-0">
             <AboutParagraphs paragraphs={[vehicle.description]} wordLimit={40} />
           </div>
         </div>
-      )}
 
-      <div className="mt-auto grid grid-cols-2 gap-3 px-4 pb-2 pt-4 sm:gap-4 sm:px-5 sm:pb-2 sm:pt-3 xl:pt-5">
-        <MotionLink
-          whileHover={{
-            scale: 1.03,
-            backgroundColor: "#F3F4F6",
-            borderColor: "#9CA3AF",
-            boxShadow: "0 8px 25px rgba(0,0,0,0.08)",
-          }}
-          whileTap={{ scale: 0.97 }}
-          href={getVehicleDetailsUrl(vehicle)}
-          className="flex min-h-[36px] items-center justify-center gap-2 rounded-[13px] border border-[#078B5A] bg-white px-3 text-[11px] font-bold text-[#078B5A] shadow-[0_4px_14px_rgba(0,0,0,0.04)] transition-all duration-200 sm:min-h-[40px] sm:text-xs"
-        >
-          <span>View Details</span>
-          <span className="text-[16px] leading-none transition-transform duration-300 group-hover:translate-x-1 sm:text-[18px]">
-            <IoIosArrowForward />
-          </span>
-        </MotionLink>
+        <div className="flex min-w-0 flex-col justify-between gap-[3cqw] pl-[1.8cqw] pt-[4.5cqw] [@container(max-width:429px)]:pl-0">
+          <div className="relative pt-[3cqw]">
+            <div className="absolute left-1/2 top-0 isolate z-10 flex h-[max(24px,4.6cqw)] -translate-x-1/2 items-center justify-center whitespace-nowrap px-[3.6cqw] text-[length:max(11px,2.5cqw)] font-extrabold text-white">
+              <span className="absolute inset-0 -z-10 -skew-x-[18deg] rounded-[1.4cqw] bg-[#0B6B1D]" />
+              <span className="underline underline-offset-2">Amenities</span>
+            </div>
+            <ul className="grid grid-cols-3 gap-x-[0.8cqw] gap-y-[1.2cqw] rounded-[2.4cqw] border border-[#D5F0D8] bg-[#E8F8E9] px-[0.9cqw] pb-[1.2cqw] pt-[2.8cqw] shadow-[0_2px_6px_rgba(0,0,0,0.06)]">
+              {amenities.map((feature, i) => (
+                <li
+                  key={`${feature.label}-${i}`}
+                  className="flex min-h-[9.4cqw] min-w-0 flex-col items-center justify-center gap-[0.8cqw] rounded-[2cqw] bg-white py-[0.8cqw] text-center shadow-[0_2px_5px_rgba(0,0,0,0.12)]"
+                >
+                  <span className="flex text-[length:max(16px,3.8cqw)] text-[#0B6B1D]">
+                    {getFeatureIcon(feature.label)}
+                  </span>
+                  <span className="text-[length:max(8px,1.5cqw)] font-bold leading-tight text-[#222222] underline underline-offset-2">
+                    {feature.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <motion.button
-          whileHover={{
-            scale: 1.03,
-            backgroundColor: "#E8840A",
-            boxShadow: "0 10px 30px rgba(247,148,30,0.4)",
-          }}
-          whileTap={{ scale: 0.97 }}
-          type="button"
-          onClick={() => setIsQuickCallOpen(true)}
-          className="hidden min-h-[36px] items-center justify-center gap-2 rounded-[13px] bg-[#F7941E] px-3 text-[11px] font-bold text-white shadow-[0_7px_20px_rgba(247,148,30,0.28)] transition-all duration-200 sm:min-h-[40px] sm:text-xs lg:flex"
-        >
-          <FaCalendarAlt className="text-[13px] transition-transform duration-300 group-hover:rotate-12 sm:text-[15px]" />
-          <span>Book Now</span>
-        </motion.button>
-
-        <motion.a
-          whileHover={{
-            scale: 1.03,
-            backgroundColor: "#E8840A",
-            boxShadow: "0 10px 30px rgba(247,148,30,0.4)",
-          }}
-          whileTap={{ scale: 0.97 }}
-          href={`tel:${callPhone}`}
-          className="flex min-h-[36px] items-center justify-center gap-2 rounded-[13px] bg-[#F7941E] px-3 text-[11px] font-bold text-white shadow-[0_7px_20px_rgba(247,148,30,0.28)] transition-all duration-200 sm:min-h-[40px] sm:text-xs lg:hidden"
-        >
-          <FaCalendarAlt className="text-[13px] transition-transform duration-300 group-hover:rotate-12 sm:text-[15px]" />
-          <span>Book Now</span>
-        </motion.a>
+          <div className="grid grid-cols-2 gap-[1cqw]">
+            <Link
+              href={getVehicleDetailsUrl(vehicle)}
+              className="flex h-[max(36px,6cqw)] items-center justify-center gap-[0.5cqw] whitespace-nowrap rounded-full border-2 border-[#08701F] bg-white text-[length:max(10px,1.9cqw)] font-extrabold text-[#08701F] transition-colors hover:bg-[#F3F4F6]"
+            >
+              <span className="underline">View Details</span>
+              <IoIosArrowForward />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setIsQuickCallOpen(true)}
+              className={`hidden lg:flex ${bookClass}`}
+            >
+              <FaCalendarAlt />
+              <span className="underline">Book Now</span>
+            </button>
+            <a href={`tel:${callPhone}`} className={`flex lg:hidden ${bookClass}`}>
+              <FaCalendarAlt />
+              <span className="underline">Book Now</span>
+            </a>
+          </div>
+        </div>
       </div>
+
       {isQuickCallOpen && (
         <QuickCallDialog onClose={() => setIsQuickCallOpen(false)} />
       )}
