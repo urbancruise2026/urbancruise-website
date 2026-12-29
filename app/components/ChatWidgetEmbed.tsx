@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from "react";
 import { usePathname } from "next/navigation";
-import { FaArrowRight, FaMessage, FaXmark } from "react-icons/fa6";
+import { FaArrowRight, FaCommentDots, FaXmark } from "react-icons/fa6";
 import { FaRobot, FaUser } from "react-icons/fa";
 import { HiOutlineVideoCamera } from "react-icons/hi";
 import { HiSparkles } from "react-icons/hi2";
@@ -83,6 +83,18 @@ export default function ChatWidgetEmbed() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef({ startX: 0, startY: 0, initialX: 0, initialY: 0 });
+
+  useEffect(() => {
+    const toggleChatOptions = () => setShowLauncherMenu((value) => !value);
+    window.addEventListener("urban-cruise:toggle-chat-options", toggleChatOptions);
+    return () => window.removeEventListener("urban-cruise:toggle-chat-options", toggleChatOptions);
+  }, []);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("urban-cruise:chat-options-state", {
+      detail: { open: showLauncherMenu },
+    }));
+  }, [showLauncherMenu]);
 
   function handleDragStart(event: ReactMouseEvent | ReactTouchEvent) {
     const target = event.target as HTMLElement;
@@ -579,26 +591,30 @@ export default function ChatWidgetEmbed() {
               type="button"
               aria-label="Close chat options"
               onClick={() => setShowLauncherMenu(false)}
-              className="fixed inset-0 z-[1000] cursor-default bg-black/10"
+              className="fixed inset-0 z-[1000] cursor-default bg-transparent"
             />
           )}
-          <div className="fixed bottom-20 right-4 z-[1001] flex flex-col items-end gap-3 sm:right-6 lg:bottom-5">
+          <div className="fixed bottom-[calc(72px+env(safe-area-inset-bottom,0px))] right-1/2 z-[1001] flex translate-x-1/2 flex-col items-center gap-3 lg:bottom-5 lg:right-6 lg:translate-x-0 lg:items-end">
             {showLauncherMenu && (
-              <div className="flex w-[290px] flex-col gap-3">
+              <div className="flex w-[min(320px,calc(100vw-24px))] flex-col gap-2 rounded-[24px] border border-white/80 bg-white/95 p-3 shadow-[0_16px_48px_rgba(15,23,42,0.2)] backdrop-blur-xl lg:w-[290px]">
+                <div className="px-1 pb-1">
+                  <p className="text-sm font-bold text-slate-900">How can we help?</p>
+                  <p className="mt-0.5 text-xs text-slate-500">Choose how you would like to connect.</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
                     setShowLauncherMenu(false);
                     setVideoOpen(true);
                   }}
-                  className="flex items-center gap-4 rounded-[20px] border border-slate-200 bg-white p-3.5 text-left text-slate-900 shadow-lg"
+                  className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3 text-left text-slate-900 transition hover:-translate-y-px hover:border-orange-200 hover:bg-orange-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-100/70 text-orange-600">
                     <HiOutlineVideoCamera className="h-5 w-5" />
                   </span>
                   <span className="flex flex-col">
                     <span className="text-sm font-bold text-slate-900">Video Chat</span>
-                    <span className="text-xs text-slate-600">Connect with a sales expert.</span>
+                    <span className="text-xs text-slate-500">Connect with a sales expert.</span>
                   </span>
                 </button>
                 <button
@@ -607,14 +623,14 @@ export default function ChatWidgetEmbed() {
                     setShowLauncherMenu(false);
                     setOpen(true);
                   }}
-                  className="flex items-center gap-4 rounded-[20px] border border-slate-200 bg-white p-3.5 text-left text-slate-900 shadow-lg"
+                  className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-slate-50 p-3 text-left text-slate-900 transition hover:-translate-y-px hover:border-emerald-200 hover:bg-emerald-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 text-[#087F35]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#087F35]">
                     <MdOutlineSupportAgent className="h-5 w-5" />
                   </span>
                   <span className="flex flex-col">
                     <span className="text-sm font-bold text-slate-900">24×7 Chat</span>
-                    <span className="text-xs text-slate-600">Instant answers.</span>
+                    <span className="text-xs text-slate-500">Instant answers.</span>
                   </span>
                 </button>
               </div>
@@ -624,13 +640,13 @@ export default function ChatWidgetEmbed() {
               onClick={() => setShowLauncherMenu(value => !value)}
               aria-expanded={showLauncherMenu}
               aria-label={showLauncherMenu ? "Close chat options" : "Open Urban Cruise chat"}
-              className={`animate-chat-launcher flex h-[58px] w-[58px] items-center justify-center rounded-full text-white shadow-[0_10px_28px_rgba(8,127,53,0.35)] transition-transform hover:-translate-y-0.5 ${
+              className={`animate-chat-launcher hidden h-[58px] w-[58px] items-center justify-center rounded-full text-white shadow-[0_10px_28px_rgba(8,127,53,0.35)] transition-transform hover:-translate-y-0.5 lg:flex ${
                 showLauncherMenu ? "bg-amber-500" : "bg-[#087F35]"
               }`}
             >
               {showLauncherMenu
                 ? <FaXmark className="text-xl" aria-hidden="true" />
-                : <FaMessage className="text-xl" aria-hidden="true" />}
+                : <FaCommentDots className="text-xl" aria-hidden="true" />}
             </button>
           </div>
         </>
