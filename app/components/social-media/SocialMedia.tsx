@@ -32,13 +32,23 @@ const SocialMedia = () => {
 
   useEffect(() => {
     const handleChatOptionsState = (event: Event) => {
-      if (event instanceof CustomEvent && typeof event.detail?.open === "boolean") {
+      if (
+        event instanceof CustomEvent &&
+        typeof event.detail?.open === "boolean"
+      ) {
         setIsChatOptionsOpen(event.detail.open);
       }
     };
 
-    window.addEventListener("urban-cruise:chat-options-state", handleChatOptionsState);
-    return () => window.removeEventListener("urban-cruise:chat-options-state", handleChatOptionsState);
+    window.addEventListener(
+      "urban-cruise:chat-options-state",
+      handleChatOptionsState,
+    );
+    return () =>
+      window.removeEventListener(
+        "urban-cruise:chat-options-state",
+        handleChatOptionsState,
+      );
   }, []);
 
   // LEFT SIDE - SOCIAL MEDIA ICONS
@@ -131,9 +141,7 @@ const SocialMedia = () => {
   ];
 
   const quote = rightIcons.find((item) => item.name === "Get Quote")!;
-  const contacts = rightIcons.filter(
-    (item) => item.name !== "Get Quote"
-  );
+  const contacts = rightIcons.filter((item) => item.name !== "Get Quote");
 
   // TOGGLE FUNCTIONS
   const toggleLeft = () => {
@@ -152,7 +160,6 @@ const SocialMedia = () => {
     <>
       {/* LEFT SIDE - SOCIAL MEDIA DESKTOP */}
       <div className="fixed left-0 top-1/2 -translate-y-1/2 z-50 items-center gap-0 hidden lg:flex">
-
         {/* SOCIAL MEDIA ICONS CONTAINER */}
         <div
           className={`origin-right flex flex-col items-center gap-[10px] z-50 bg-white/20 backdrop-blur-xl backdrop-saturate-150 p-[12px] rounded-2xl border border-[#078B36]/55 shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500 ease-in-out ${
@@ -215,7 +222,6 @@ const SocialMedia = () => {
 
       {/* RIGHT SIDE - CONTACT DESKTOP */}
       <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 items-center gap-0 hidden lg:flex">
-
         {/* RIGHT TOGGLE BUTTON */}
         <button
           onClick={toggleRight}
@@ -279,26 +285,7 @@ const SocialMedia = () => {
       {/* MOBILE & TABLET BOTTOM BAR - GREEN GLASS EFFECT */}
       <nav
         aria-label="Quick contact"
-        className="
-          fixed
-          bottom-[calc(8px+env(safe-area-inset-bottom,0px))]
-          left-1/2
-          z-50
-          flex
-          -translate-x-1/2
-          items-center
-          gap-3
-          rounded-full
-          border border-[#03C35E]/70
-          bg-[#03C35E]/20
-          px-3
-          py-2
-          shadow-[0_8px_32px_rgba(0,0,0,0.15)]
-          backdrop-blur-xl
-          backdrop-saturate-150
-          transition-all duration-300
-          lg:hidden
-        "
+        className=" fixed bottom-[calc(8px+env(safe-area-inset-bottom,0px))] left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-[#078B36]/55 bg-white/20 px-3 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 lg:hidden"
       >
         {["Email", "Get Quote", "WhatsApp", "Call"].map((name) => {
           const item = rightIcons.find((icon) => icon.name === name)!;
@@ -316,12 +303,22 @@ const SocialMedia = () => {
                 isQuote ? "px-3" : "w-10"
               }`}
             >
-              <span className="text-[17px]">
+              <span
+                className={`${
+                  item.name === "WhatsApp"
+                    ? "text-[32px]"
+                    : item.name === "Email"
+                      ? "text-[26px]"
+                      : item.name === "Get Quote"
+                        ? "text-[25px]"
+                        : "text-[21px]"
+                }`}
+              >
                 {item.icon}
               </span>
 
               {isQuote && (
-                <span className="whitespace-nowrap text-[11px] font-bold">
+                <span className="whitespace-nowrap text-[16px] font-bold">
                   Quote
                 </span>
               )}
@@ -330,16 +327,22 @@ const SocialMedia = () => {
         })}
         <button
           type="button"
-          onClick={() => window.dispatchEvent(new Event("urban-cruise:toggle-chat-options"))}
-          aria-label={isChatOptionsOpen ? "Close chat options" : "Open chat options"}
+          onClick={() =>
+            window.dispatchEvent(new Event("urban-cruise:toggle-chat-options"))
+          }
+          aria-label={
+            isChatOptionsOpen ? "Close chat options" : "Open chat options"
+          }
           aria-expanded={isChatOptionsOpen}
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-[0_4px_12px_rgba(0,0,0,0.20)] transition active:scale-90 ${
             isChatOptionsOpen ? "bg-amber-500" : "bg-[#087F35]"
           }`}
         >
-          {isChatOptionsOpen
-            ? <FaXmark className="text-[17px]" aria-hidden="true" />
-            : <FaCommentDots className="text-[17px]" aria-hidden="true" />}
+          {isChatOptionsOpen ? (
+            <FaXmark className="text-[17px]" aria-hidden="true" />
+          ) : (
+            <FaCommentDots className="text-[26px]" aria-hidden="true" />
+          )}
         </button>
       </nav>
     </>
@@ -347,4 +350,3 @@ const SocialMedia = () => {
 };
 
 export default SocialMedia;
-

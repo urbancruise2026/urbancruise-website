@@ -645,7 +645,7 @@ function VehicleCard({
           <div className="relative pt-[3cqw]">
             <div className="absolute left-1/2 top-0 isolate z-10 flex h-[max(24px,4.6cqw)] -translate-x-1/2 items-center justify-center whitespace-nowrap px-[3.6cqw] text-[length:max(11px,2.5cqw)] font-extrabold text-white">
               <span className="absolute inset-0 -z-10 -skew-x-[18deg] rounded-[1.4cqw] bg-[#0B6B1D]" />
-              <span className="underline underline-offset-2">Amenities</span>
+              <span className="">Amenities</span>
             </div>
             <ul className="grid grid-cols-3 gap-x-[0.8cqw] gap-y-[1.2cqw] rounded-[2.4cqw] border border-[#D5F0D8] bg-[#E8F8E9] px-[0.9cqw] pb-[1.2cqw] pt-[2.8cqw] shadow-[0_2px_6px_rgba(0,0,0,0.06)]">
               {amenities.map((feature, i) => (
@@ -656,7 +656,7 @@ function VehicleCard({
                   <span className="flex text-[length:max(16px,3.8cqw)] text-[#0B6B1D]">
                     {getFeatureIcon(feature.label)}
                   </span>
-                  <span className="text-[length:max(8px,1.5cqw)] font-bold leading-tight text-[#222222] underline underline-offset-2">
+                  <span className="text-[length:max(8px,1.5cqw)] font-bold leading-tight text-[#222222]">
                     {feature.label}
                   </span>
                 </li>
@@ -669,7 +669,7 @@ function VehicleCard({
               href={getVehicleDetailsUrl(vehicle)}
               className="flex h-[max(36px,6cqw)] items-center justify-center gap-[0.5cqw] whitespace-nowrap rounded-full border-2 border-[#08701F] bg-white text-[length:max(10px,1.9cqw)] font-extrabold text-[#08701F] transition-colors hover:bg-[#F3F4F6]"
             >
-              <span className="underline">View Details</span>
+              <span className="">View Details</span>
               <IoIosArrowForward />
             </Link>
             <button
@@ -678,11 +678,11 @@ function VehicleCard({
               className={`hidden lg:flex ${bookClass}`}
             >
               <FaCalendarAlt />
-              <span className="underline">Book Now</span>
+              <span className="">Book Now</span>
             </button>
             <a href={`tel:${callPhone}`} className={`flex lg:hidden ${bookClass}`}>
               <FaCalendarAlt />
-              <span className="underline">Book Now</span>
+              <span className="">Book Now</span>
             </a>
           </div>
         </div>

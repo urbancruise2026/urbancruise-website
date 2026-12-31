@@ -77,7 +77,7 @@ export const vehicleLinks: VehicleCategory[] = [
 ];
 
 export const dropdownClassName =
-  "absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 rounded-2xl shadow-[0_15px_45px_rgba(0,0,0,0.14)] overflow-hidden py-2 animate-in fade-in slide-in-from-top-2 duration-200";
+  "absolute top-full -left-2 translate-x-0 mt-3 bg-white/90 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 rounded-2xl shadow-[0_15px_45px_rgba(0,0,0,0.14)] overflow-hidden py-2 animate-in fade-in slide-in-from-top-2 duration-200";
 
 export const linkClassName =
   "block px-4 py-2.5 text-xs sm:text-sm text-[#3A3D33] hover:bg-[#F3EFE4] hover:text-[#03C35E] transition-all duration-200";
