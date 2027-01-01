@@ -32,6 +32,7 @@ export interface VehicleGroupSizeContent {
 
 export interface VehicleForEveryGroupSizeProps {
   content?: VehicleGroupSizeContent;
+  showCategoryTabs?: boolean;
 }
 
 const DelhiVehicleForEveryGroupSize =

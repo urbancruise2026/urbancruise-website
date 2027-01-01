@@ -4,7 +4,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import Hotels from "./ui/Hotels";
 import DoDhamPageSections from "./ui/DoDhamPageSections";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
@@ -38,10 +37,6 @@ export default function GlobalDoDhamPage({
       <VehicleForEveryGroupSize
         location="global"
         content={cmsSections?.groupsize}
-      />
-      <VehicleForEveryOccasion
-        location="global"
-        content={cmsSections?.occasion}
       />
       <Hotels location="global" content={cmsSections?.hotels} />
       <DoDhamPageSections cmsSections={cmsSections} />

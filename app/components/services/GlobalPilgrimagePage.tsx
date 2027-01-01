@@ -4,7 +4,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import PilgrimagePageSections from "./ui/PilgrimagePageSections";
 import PlacesCard from "./ui/PlacesCard";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
@@ -38,10 +37,6 @@ export default function GlobalPilgrimagePage({
       <VehicleForEveryGroupSize
         location="global"
         content={cmsSections?.groupsize}
-      />
-      <VehicleForEveryOccasion
-        location="global"
-        content={cmsSections?.occasion}
       />
       <PilgrimagePageSections cmsSections={cmsSections} />
       <PlacesCard content={cmsSections?.places} />

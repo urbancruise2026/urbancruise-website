@@ -5,7 +5,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
 import Testimonial from "./ui/Testimonial";
 import Faqs from "./ui/Faqs";
@@ -54,10 +53,6 @@ export default function GurugramJimCorbettPage({
       />
 
       {/* Discover Our Premium Vehicle Rentals Section */}
-      <VehicleForEveryOccasion
-        location="gurugram"
-        content={cmsSections?.occasion}
-      />
       {/* <OurServices content={cmsSections?.ourservices} location="gurugram" /> */}
 
       {/* Jim Corbett destination and safari sections */}
