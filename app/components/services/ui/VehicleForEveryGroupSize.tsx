@@ -87,5 +87,5 @@ export default function VehicleForEveryGroupSize({
         }),
       }
     : undefined;
-  return <Component content={normalized} />;
+  return <Component content={normalized} showCategoryTabs />;
 }

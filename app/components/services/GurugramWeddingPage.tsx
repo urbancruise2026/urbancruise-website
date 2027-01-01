@@ -4,7 +4,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
 import Testimonial from "./ui/Testimonial";
 import Faqs from "./ui/Faqs";
@@ -38,10 +37,6 @@ export default function GurugramWeddingPage({
       <VehicleForEveryGroupSize
         location="gurugram"
         content={cmsSections?.groupsize}
-      />
-      <VehicleForEveryOccasion
-        location="gurugram"
-        content={cmsSections?.occasion}
       />
       <WeddingServicePageSections cmsSections={cmsSections} />
       <AboutService content={cmsSections?.aboutservice} />

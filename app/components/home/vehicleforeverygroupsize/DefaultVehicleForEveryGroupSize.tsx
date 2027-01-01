@@ -5,6 +5,12 @@ import type { VehicleForEveryGroupSizeProps } from "@/app/components/VehicleForE
 
 export default function DefaultVehicleForEveryGroupSize({
   content,
+  showCategoryTabs,
 }: VehicleForEveryGroupSizeProps) {
-  return <DelhiVehicleForEveryGroupSize content={content} />;
+  return (
+    <DelhiVehicleForEveryGroupSize
+      content={content}
+      showCategoryTabs={showCategoryTabs}
+    />
+  );
 }

@@ -21,7 +21,6 @@ export const aboutLinks: NavLink[] = [
 ];
 
 export const serviceLinks: ServiceLink[] = [
-  { href: "/services", label: "All Services", type: "page" },
   { href: "/delhi-to-jim-corbett-vehicle-rental", label: "Jim Corbett", type: "service" },
   { href: "/do-dham-yatra-package", label: "Do Dham Yatra", type: "service" },
   { href: "/char-dham-yatra-package", label: "Char Dham Yatra", type: "service" },

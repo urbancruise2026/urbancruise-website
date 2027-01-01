@@ -5,7 +5,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import VacationPageSections from "./ui/VacationPageSections";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
 import Testimonial from "./ui/Testimonial";
@@ -41,10 +40,6 @@ export default function DelhiVacationsPage({
       <VehicleForEveryGroupSize
         location="delhi"
         content={cmsSections?.groupsize}
-      />
-      <VehicleForEveryOccasion
-        location="delhi"
-        content={cmsSections?.occasion}
       />
       <VacationPageSections cmsSections={cmsSections} />
       <SafariZones content={cmsSections?.safarizones} />

@@ -30,6 +30,7 @@ import QuickCallForm from "../../shared/QuickCallForm";
 import VehicleGroupSizeCategorySlider, {
   groupVehiclesByCategory,
 } from "./VehicleGroupSizeCategorySlider";
+import VehicleGroupSizeCategoryTabs from "./VehicleGroupSizeCategoryTabs";
 
 const GREEN = "#03C35E";
 const ORANGE = "#F7941E";
@@ -755,6 +756,7 @@ function VehicleCard({
 // ============================================================
 export default function DelhiVehicleForEveryGroupSize({
   content,
+  showCategoryTabs,
 }: VehicleForEveryGroupSizeProps) {
   const cms: VehicleGroupSizeContent = content || {};
 
@@ -772,6 +774,23 @@ export default function DelhiVehicleForEveryGroupSize({
       ? cms.vehicles.map((v, i) => normalizeVehicle(v, i))
       : FALLBACK_VEHICLES;
   const vehicleCategories = groupVehiclesByCategory(vehicles);
+  const renderCategory = (category: (typeof vehicleCategories)[number]) => (
+    <VehicleGroupSizeCategorySlider
+      key={category.label}
+      label={category.label}
+    >
+      {category.vehicles.map((vehicle, index) => (
+        <div
+          key={`${vehicle.name}-${index}`}
+          className="flex w-full shrink-0 snap-start self-stretch bg-white sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(50%_-_1.125rem)]"
+        >
+          <div className="flex min-h-full w-full bg-white">
+            <VehicleCard vehicle={vehicle} index={index} />
+          </div>
+        </div>
+      ))}
+    </VehicleGroupSizeCategorySlider>
+  );
 
   return (
     <section className="relative w-full overflow-hidden bg-white px-0 py-8 sm:py-12 md:py-14 lg:py-16">
@@ -812,23 +831,14 @@ export default function DelhiVehicleForEveryGroupSize({
         </motion.div>
 
         <div className="space-y-7 sm:space-y-8 lg:space-y-10">
-          {vehicleCategories.map((category) => (
-            <VehicleGroupSizeCategorySlider
-              key={category.label}
-              label={category.label}
-            >
-              {category.vehicles.map((vehicle, index) => (
-                <div
-                  key={`${vehicle.name}-${index}`}
-                  className="flex w-full shrink-0 snap-start self-stretch bg-white sm:w-[calc(50%_-_0.75rem)] xl:w-[calc(50%_-_1.125rem)]"
-                >
-                  <div className="flex min-h-full w-full bg-white">
-                    <VehicleCard vehicle={vehicle} index={index} />
-                  </div>
-                </div>
-              ))}
-            </VehicleGroupSizeCategorySlider>
-          ))}
+          {showCategoryTabs ? (
+            <VehicleGroupSizeCategoryTabs
+              categories={vehicleCategories}
+              renderCategory={renderCategory}
+            />
+          ) : (
+            vehicleCategories.map(renderCategory)
+          )}
         </div>
       </div>
     </section>

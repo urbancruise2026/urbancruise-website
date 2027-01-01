@@ -7,6 +7,7 @@ import SocialMedia from "./components/social-media/SocialMedia";
 import OfferPopup from "./components/shared/OfferPopup";
 import JsonLdScript from "./components/seo/JsonLdScript";
 import ChatWidgetEmbed from "./components/ChatWidgetEmbed";
+import BackToTop from "./components/shared/BackToTop";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { createSiteMetadata } from "@/lib/seo";
 import { getAvailableLocations } from "@/app/lib/location";
@@ -39,6 +40,7 @@ export default async function RootLayout({
           <SocialMedia />
           <OfferPopup />
           <ChatWidgetEmbed />
+          <BackToTop />
         </LocationProvider>
       </body>
     </html>

@@ -4,7 +4,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import Hotels from "./ui/Hotels";
 import CharDhamPageSections from "./ui/CharDhamPageSections";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
@@ -40,10 +39,6 @@ export default function PuneCharDhamPage({
       <VehicleForEveryGroupSize
         location="pune"
         content={cmsSections?.groupsize}
-      />
-      <VehicleForEveryOccasion
-        location="pune"
-        content={cmsSections?.occasion}
       />
       <Hotels
         location="pune"

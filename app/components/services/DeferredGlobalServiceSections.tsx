@@ -14,10 +14,6 @@ const VehicleForEveryGroupSize = dynamic(
   () => import("./ui/VehicleForEveryGroupSize"),
   { loading: SectionSkeleton }
 );
-const VehicleForEveryOccasion = dynamic(
-  () => import("./ui/VehicleForEveryOccasion"),
-  { loading: SectionSkeleton }
-);
 const WeddingServicePageSections = dynamic(
   () => import("./ui/WeddingServicePageSections"),
   { loading: SectionSkeleton }
@@ -81,13 +77,6 @@ export default function DeferredGlobalServiceSections({
           content={cmsSections?.groupsize}
         />
       </DeferredSection>
-      <DeferredSection>
-        <VehicleForEveryOccasion
-          location="global"
-          content={cmsSections?.occasion}
-        />
-      </DeferredSection>
-
       {variant === "wedding" && (
         <DeferredSection>
           <WeddingServicePageSections cmsSections={cmsSections} />

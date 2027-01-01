@@ -5,7 +5,6 @@ import Hero from "./ui/Hero";
 import About from "./ui/About";
 import HowItWorks from "./ui/HowItWorks";
 import VehicleForEveryGroupSize from "./ui/VehicleForEveryGroupSize";
-import VehicleForEveryOccasion from "./ui/VehicleForEveryOccasion";
 import Hotels from "./ui/Hotels";
 import DoDhamPageSections from "./ui/DoDhamPageSections";
 import WhyChooseUrbanCruise from "./ui/WhyChooseUrbanCruise";
@@ -39,10 +38,6 @@ export default function GurugramDoDhamPage({
       <VehicleForEveryGroupSize
         location="gurugram"
         content={cmsSections?.groupsize}
-      />
-      <VehicleForEveryOccasion
-        location="gurugram"
-        content={cmsSections?.occasion}
       />
       <Hotels location="gurugram" content={cmsSections?.hotels} />
       <DoDhamPageSections cmsSections={cmsSections} />

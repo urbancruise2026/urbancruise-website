@@ -57,6 +57,7 @@ export default function ChatWidgetEmbed() {
   );
   const [open, setOpen] = useState(false);
   const [showLauncherMenu, setShowLauncherMenu] = useState(false);
+  const [isBackToTopVisible, setIsBackToTopVisible] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const [language, setLanguage] = useState<Language>("en");
   const [config, setConfig] = useState<ChatConfig | null>(null);
@@ -83,6 +84,18 @@ export default function ChatWidgetEmbed() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const dragRef = useRef({ startX: 0, startY: 0, initialX: 0, initialY: 0 });
+
+  useEffect(() => {
+    const updateBackToTopVisibility = () =>
+      setIsBackToTopVisible(window.scrollY > 300);
+
+    updateBackToTopVisibility();
+    window.addEventListener("scroll", updateBackToTopVisibility, {
+      passive: true,
+    });
+    return () =>
+      window.removeEventListener("scroll", updateBackToTopVisibility);
+  }, []);
 
   useEffect(() => {
     const toggleChatOptions = () => setShowLauncherMenu((value) => !value);
@@ -594,7 +607,13 @@ export default function ChatWidgetEmbed() {
               className="fixed inset-0 z-[1000] cursor-default bg-transparent"
             />
           )}
-          <div className="fixed bottom-[calc(72px+env(safe-area-inset-bottom,0px))] right-1/2 z-[1001] flex translate-x-1/2 flex-col items-center gap-3 lg:bottom-5 lg:right-6 lg:translate-x-0 lg:items-end">
+          <div
+            className={`fixed ${
+              isBackToTopVisible
+                ? "bottom-[calc(144px+env(safe-area-inset-bottom,0px))] lg:bottom-24"
+                : "bottom-[calc(68px+env(safe-area-inset-bottom,0px))] lg:bottom-5"
+            } right-4 z-[1001] flex translate-x-0 flex-col items-end gap-3 transition-[bottom] duration-300 ease-out motion-reduce:transition-none lg:right-6`}
+          >
             {showLauncherMenu && (
               <div className="flex w-[min(320px,calc(100vw-24px))] flex-col gap-2 rounded-[24px] border border-white/80 bg-white/95 p-3 shadow-[0_16px_48px_rgba(15,23,42,0.2)] backdrop-blur-xl lg:w-[290px]">
                 <div className="px-1 pb-1">
